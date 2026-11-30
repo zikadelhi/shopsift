@@ -1,0 +1,95 @@
+{
+  "store": "amazon.com",
+  "productId": "B0T7AQSZOH",
+  "category": "clothing",
+  "page": {
+    "title": "Lululemon Running Shorts Grey Marl",
+    "bullets": [
+      "spandex blend material",
+      "Relaxed Fit",
+      "Available in sizes XS, S, M, L, XL",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Adidas"
+      },
+      {
+        "key": "Category",
+        "value": "bottoms"
+      },
+      {
+        "key": "Material",
+        "value": "spandex blend"
+      },
+      {
+        "key": "Fit",
+        "value": "Relaxed Fit"
+      },
+      {
+        "key": "Available Sizes",
+        "value": "XS, S, M, L, XL"
+      },
+      {
+        "key": "Size Shown",
+        "value": "L"
+      },
+      {
+        "key": "Waterproof",
+        "value": "No"
+      },
+      {
+        "key": "Insulated",
+        "value": "No"
+      },
+      {
+        "key": "Machine Washable",
+        "value": "No"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "polyester",
+        "nylon",
+        "spandex blend"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Waterproof",
+      "attribute": "waterproof",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Machine Washable",
+      "attribute": "machine_washable",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Not Insulated",
+      "attribute": "insulated",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,42 @@
+{
+  "store": "amazon.com",
+  "productId": "B0DGS7AJKV",
+  "category": "garden",
+  "page": {
+    "title": "WORX Solar Garden Lights 2.0Ah Battery Kit",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "WORX"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "2.8 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "2 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

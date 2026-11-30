@@ -1,0 +1,75 @@
+{
+  "store": "amazon.com",
+  "productId": "B0CVJBG5VZ",
+  "category": "tv",
+  "page": {
+    "title": "LG 65-Inch OLED evo C3 Series 4K Smart TV with AI Magic Remote",
+    "bullets": [
+      "65-inch OLED evo panel",
+      "4K resolution at 120Hz",
+      "Dolby Vision and Atmos",
+      "WebOS 23 Smart TV",
+      "HDMI 2.1 with 4K 120Hz"
+    ],
+    "rows": [
+      { "key": "Brand", "value": "LG" },
+      { "key": "Screen Size", "value": "65 Inches" },
+      { "key": "Resolution", "value": "4K" },
+      { "key": "Refresh Rate", "value": "120 Hz" },
+      { "key": "Panel Type", "value": "OLED" },
+      { "key": "HDR", "value": "Dolby Vision, HDR10" },
+      { "key": "HDMI 2.1", "value": "4 ports" }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Screen > 60 inches",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 60,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "OLED Panel",
+      "attribute": "panel_type",
+      "type": "text",
+      "operator": "=",
+      "value": "OLED",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "4K Resolution",
+      "attribute": "resolution",
+      "type": "text",
+      "operator": "=",
+      "value": "4K",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "120Hz Refresh",
+      "attribute": "refresh_rate",
+      "type": "number",
+      "operator": ">=",
+      "value": 120,
+      "unit": "Hz",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "4K < 55 inches",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": "<=",
+      "value": 55,
+      "unit": "in",
+      "importance": "nice",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

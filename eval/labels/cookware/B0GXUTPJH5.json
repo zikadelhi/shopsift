@@ -1,0 +1,84 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0GXUTPJH5",
+  "category": "cookware",
+  "page": {
+    "title": "Tefal Dutch Oven Classic Edition",
+    "bullets": [
+      "cast iron construction",
+      "Available in 4, 5.5, 7L sizes",
+      "Dishwasher safe",
+      "Even heat distribution"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "WMF"
+      },
+      {
+        "key": "Material",
+        "value": "cast iron"
+      },
+      {
+        "key": "Capacity",
+        "value": "7 Litres"
+      },
+      {
+        "key": "Weight",
+        "value": "4.6 kg"
+      },
+      {
+        "key": "Dishwasher Safe",
+        "value": "Yes"
+      },
+      {
+        "key": "Oven Safe",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Capacity >= 5.5L",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 5.5,
+      "unit": "L",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Capacity > 7L",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 9,
+      "unit": "L",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Dishwasher Safe",
+      "attribute": "dishwasher_safe",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "cast iron",
+        "enamel"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

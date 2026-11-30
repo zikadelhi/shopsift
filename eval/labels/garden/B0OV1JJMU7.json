@@ -1,0 +1,82 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0OV1JJMU7",
+  "category": "garden",
+  "page": {
+    "title": "Makita Leaf Blower Dual Battery Kit",
+    "bullets": [
+      "850W motor",
+      "36V battery compatible",
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Ryobi"
+      },
+      {
+        "key": "Power",
+        "value": "850 W"
+      },
+      {
+        "key": "Battery",
+        "value": "36 V"
+      },
+      {
+        "key": "Cordless",
+        "value": "Yes"
+      },
+      {
+        "key": "Weight",
+        "value": "5.1 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "5 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Power >= 850W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 850,
+      "unit": "W",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Power >= 1050W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 1050,
+      "unit": "W",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Battery >= 36V",
+      "attribute": "battery_voltage",
+      "type": "number",
+      "operator": ">=",
+      "value": 36,
+      "unit": "V",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

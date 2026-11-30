@@ -1,0 +1,42 @@
+{
+  "store": "amazon.com",
+  "productId": "B0Z9DBYTZU",
+  "category": "garden",
+  "page": {
+    "title": "Ryobi Solar Garden Lights 4.0Ah Battery Kit",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Husqvarna"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "7.7 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "2 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

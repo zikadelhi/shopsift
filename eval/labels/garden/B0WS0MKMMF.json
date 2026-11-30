@@ -1,0 +1,42 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0WS0MKMMF",
+  "category": "garden",
+  "page": {
+    "title": "Greenworks Garden Tool Set Dual Battery Kit",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "DeWalt"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "7.8 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "3 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

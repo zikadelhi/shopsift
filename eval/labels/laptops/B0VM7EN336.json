@@ -1,0 +1,110 @@
+{
+  "store": "amazon.com",
+  "productId": "B0VM7EN336",
+  "category": "laptops",
+  "page": {
+    "title": "Dell Creator Laptop Midnight Blue",
+    "bullets": [
+      "Intel i9 processor",
+      "32GB RAM",
+      "2048GB SSD",
+      "18\" display",
+      "NVIDIA RTX 4070",
+      "Up to 6h battery life"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "MSI"
+      },
+      {
+        "key": "RAM",
+        "value": "32 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "2048 GB SSD"
+      },
+      {
+        "key": "Processor",
+        "value": "Intel i9"
+      },
+      {
+        "key": "Screen Size",
+        "value": "18 inches"
+      },
+      {
+        "key": "Weight",
+        "value": "1.8 kg"
+      },
+      {
+        "key": "GPU",
+        "value": "NVIDIA RTX 4070"
+      },
+      {
+        "key": "Battery Life",
+        "value": "15 hours"
+      },
+      {
+        "key": "Touchscreen",
+        "value": "Yes"
+      },
+      {
+        "key": "Backlit Keyboard",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "RAM >= 32GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 32,
+      "unit": "GB",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "RAM >= 48GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 48,
+      "unit": "GB",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Screen >= 18\"",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 18,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Weight <= 2.3kg",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 2.3,
+      "unit": "kg",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Dedicated GPU",
+      "attribute": "gpu",
+      "type": "text",
+      "operator": "!=",
+      "value": "Integrated",
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

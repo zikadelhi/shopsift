@@ -1,0 +1,67 @@
+{
+  "store": "amazon.com",
+  "productId": "B02YLKYXA6",
+  "category": "garden",
+  "page": {
+    "title": "Makita Pressure Washer 2.0Ah Battery Kit",
+    "bullets": [
+      "1400W motor",
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Greenworks"
+      },
+      {
+        "key": "Power",
+        "value": "1400 W"
+      },
+      {
+        "key": "Cordless",
+        "value": "Yes"
+      },
+      {
+        "key": "Weight",
+        "value": "1.9 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "2 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Power >= 1400W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 1400,
+      "unit": "W",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Power >= 1600W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 1600,
+      "unit": "W",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

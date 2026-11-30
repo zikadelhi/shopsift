@@ -1,0 +1,42 @@
+{
+  "store": "amazon.com",
+  "productId": "B0DUSBITL6",
+  "category": "garden",
+  "page": {
+    "title": "Stihl Solar Garden Lights Pro Series",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Greenworks"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "3.2 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "5 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

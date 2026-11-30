@@ -1,0 +1,110 @@
+{
+  "store": "amazon.com",
+  "productId": "B06UF6TT98",
+  "category": "laptops",
+  "page": {
+    "title": "Lenovo Gaming Laptop Midnight Blue",
+    "bullets": [
+      "Intel i9 processor",
+      "16GB RAM",
+      "1024GB SSD",
+      "15.6\" display",
+      "NVIDIA RTX 4060",
+      "Up to 9h battery life"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "HP"
+      },
+      {
+        "key": "RAM",
+        "value": "16 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "1024 GB SSD"
+      },
+      {
+        "key": "Processor",
+        "value": "Intel i9"
+      },
+      {
+        "key": "Screen Size",
+        "value": "15.6 inches"
+      },
+      {
+        "key": "Weight",
+        "value": "2.7 kg"
+      },
+      {
+        "key": "GPU",
+        "value": "NVIDIA RTX 4060"
+      },
+      {
+        "key": "Battery Life",
+        "value": "9 hours"
+      },
+      {
+        "key": "Touchscreen",
+        "value": "No"
+      },
+      {
+        "key": "Backlit Keyboard",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "RAM >= 16GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 16,
+      "unit": "GB",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "RAM >= 32GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 32,
+      "unit": "GB",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Screen >= 15.6\"",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 15.6,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Weight <= 3.2kg",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 3.2,
+      "unit": "kg",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Dedicated GPU",
+      "attribute": "gpu",
+      "type": "text",
+      "operator": "!=",
+      "value": "Integrated",
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": true
+}

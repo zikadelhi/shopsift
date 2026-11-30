@@ -1,0 +1,23 @@
+{
+  "name": "@shopsift/eval",
+  "private": true,
+  "type": "module",
+  "module": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "eval": "tsx src/cli.ts",
+    "eval:debug": "tsx src/cli.ts --passes 3",
+    "bench": "tsx src/bench.ts"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/runner": "^4.1.11",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.2.7"
+  }
+}

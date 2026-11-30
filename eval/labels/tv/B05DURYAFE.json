@@ -1,0 +1,93 @@
+{
+  "store": "amazon.com",
+  "productId": "B05DURYAFE",
+  "category": "tv",
+  "page": {
+    "title": "Sony The Frame TV 65-inch",
+    "bullets": [
+      "65-inch QLED display",
+      "4K resolution at 60Hz",
+      "HDR10+",
+      "Smart TV with streaming apps"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Samsung"
+      },
+      {
+        "key": "Screen Size",
+        "value": "65 Inches"
+      },
+      {
+        "key": "Resolution",
+        "value": "4K"
+      },
+      {
+        "key": "Refresh Rate",
+        "value": "60 Hz"
+      },
+      {
+        "key": "Panel Type",
+        "value": "QLED"
+      },
+      {
+        "key": "HDR",
+        "value": "HDR10+"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Screen >= 65in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 65,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Screen >= 75in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 75,
+      "unit": "in",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Resolution Match",
+      "attribute": "resolution",
+      "type": "text",
+      "operator": "=",
+      "value": "4K",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Refresh >= 60Hz",
+      "attribute": "refresh_rate",
+      "type": "number",
+      "operator": ">=",
+      "value": 60,
+      "unit": "Hz",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "HDR Support",
+      "attribute": "hdr",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "HDR10+"
+      ],
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

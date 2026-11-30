@@ -1,0 +1,42 @@
+{
+  "store": "amazon.com",
+  "productId": "B09ZEDHMBY",
+  "category": "garden",
+  "page": {
+    "title": "Greenworks Garden Tool Set Tool Only",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Greenworks"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "6 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "2 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,91 @@
+{
+  "store": "amazon.com",
+  "productId": "B0YGSNMBQR",
+  "category": "headphones",
+  "page": {
+    "title": "Sennheiser Kids Wireless Headphones White Limited",
+    "bullets": [
+      "Up to 20h battery life",
+      "5.0 Bluetooth",
+      "High-fidelity audio",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Sony"
+      },
+      {
+        "key": "Battery Life",
+        "value": "15 hours"
+      },
+      {
+        "key": "Weight",
+        "value": "147 g"
+      },
+      {
+        "key": "Connectivity",
+        "value": "Bluetooth 5.0"
+      },
+      {
+        "key": "ANC",
+        "value": "No"
+      },
+      {
+        "key": "Foldable",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Battery >= 15h",
+      "attribute": "battery_life",
+      "type": "number",
+      "operator": ">=",
+      "value": 15,
+      "unit": "h",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Battery >= 30h",
+      "attribute": "battery_life",
+      "type": "number",
+      "operator": ">=",
+      "value": 30,
+      "unit": "h",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Weight <= 180g",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 180,
+      "unit": "g",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Active Noise Cancelling",
+      "attribute": "anc",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Wireless",
+      "attribute": "wireless",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

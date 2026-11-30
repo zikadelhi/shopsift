@@ -1,0 +1,83 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0Q0OWQNOY",
+  "category": "cookware",
+  "page": {
+    "title": "Tefal Cast Iron Skillet Essential Collection",
+    "bullets": [
+      "cast iron construction",
+      "Sizes from 20cm to 26cm",
+      "Hand wash only",
+      "Even heat distribution"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Scanpan"
+      },
+      {
+        "key": "Material",
+        "value": "cast iron"
+      },
+      {
+        "key": "Diameter",
+        "value": "23 cm"
+      },
+      {
+        "key": "Weight",
+        "value": "2.4 kg"
+      },
+      {
+        "key": "Dishwasher Safe",
+        "value": "No"
+      },
+      {
+        "key": "Oven Safe",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Diameter >= 20cm",
+      "attribute": "diameter",
+      "type": "number",
+      "operator": ">=",
+      "value": 20,
+      "unit": "cm",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Diameter <= 16cm",
+      "attribute": "diameter",
+      "type": "number",
+      "operator": "<=",
+      "value": 16,
+      "unit": "cm",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Dishwasher Safe",
+      "attribute": "dishwasher_safe",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "cast iron"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

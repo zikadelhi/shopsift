@@ -1,0 +1,100 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0EOGYZUEW",
+  "category": "tv",
+  "page": {
+    "title": "Vizio QLED Smart TV 55\" 4K",
+    "bullets": [
+      "55-inch QLED display",
+      "4K resolution at 120Hz",
+      "HDR10",
+      "Smart TV with streaming apps",
+      "120Hz+ for gaming"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Samsung"
+      },
+      {
+        "key": "Screen Size",
+        "value": "55 Inches"
+      },
+      {
+        "key": "Resolution",
+        "value": "4K"
+      },
+      {
+        "key": "Refresh Rate",
+        "value": "120 Hz"
+      },
+      {
+        "key": "Panel Type",
+        "value": "QLED"
+      },
+      {
+        "key": "HDR",
+        "value": "HDR10"
+      },
+      {
+        "key": "HDMI 2.1",
+        "value": "2 ports"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Screen >= 55in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 55,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Screen >= 65in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 65,
+      "unit": "in",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Resolution Match",
+      "attribute": "resolution",
+      "type": "text",
+      "operator": "=",
+      "value": "4K",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Refresh >= 120Hz",
+      "attribute": "refresh_rate",
+      "type": "number",
+      "operator": ">=",
+      "value": 120,
+      "unit": "Hz",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "HDR Support",
+      "attribute": "hdr",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "HDR10",
+        "HDR10+",
+        "HLG"
+      ],
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

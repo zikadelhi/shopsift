@@ -1,0 +1,99 @@
+{
+  "store": "amazon.com",
+  "productId": "B0KC5SNXX6",
+  "category": "tv",
+  "page": {
+    "title": "LG 8K Smart TV 75\" Class",
+    "bullets": [
+      "75-inch LED display",
+      "8K resolution at 120Hz",
+      "Dolby Vision",
+      "Smart TV with streaming apps",
+      "120Hz+ for gaming"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Panasonic"
+      },
+      {
+        "key": "Screen Size",
+        "value": "75 Inches"
+      },
+      {
+        "key": "Resolution",
+        "value": "8K"
+      },
+      {
+        "key": "Refresh Rate",
+        "value": "120 Hz"
+      },
+      {
+        "key": "Panel Type",
+        "value": "LED"
+      },
+      {
+        "key": "HDR",
+        "value": "Dolby Vision"
+      },
+      {
+        "key": "HDMI 2.1",
+        "value": "4 ports"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Screen >= 75in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 75,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Screen >= 85in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 85,
+      "unit": "in",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Resolution Match",
+      "attribute": "resolution",
+      "type": "text",
+      "operator": "=",
+      "value": "8K",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Refresh >= 120Hz",
+      "attribute": "refresh_rate",
+      "type": "number",
+      "operator": ">=",
+      "value": 120,
+      "unit": "Hz",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "HDR Support",
+      "attribute": "hdr",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "HDR10+",
+        "Dolby Vision"
+      ],
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

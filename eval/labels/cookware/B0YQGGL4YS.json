@@ -1,0 +1,83 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0YQGGL4YS",
+  "category": "cookware",
+  "page": {
+    "title": "Le Creuset Stainless Steel Saucepan Essential Collection",
+    "bullets": [
+      "stainless steel construction",
+      "Available in 1.5, 2, 2.5, 3L sizes",
+      "Dishwasher safe",
+      "Even heat distribution"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Cuisinart"
+      },
+      {
+        "key": "Material",
+        "value": "stainless steel"
+      },
+      {
+        "key": "Capacity",
+        "value": "3 Litres"
+      },
+      {
+        "key": "Weight",
+        "value": "0.8 kg"
+      },
+      {
+        "key": "Dishwasher Safe",
+        "value": "Yes"
+      },
+      {
+        "key": "Oven Safe",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Capacity >= 2.5L",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 2.5,
+      "unit": "L",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Capacity > 3L",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 5,
+      "unit": "L",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Dishwasher Safe",
+      "attribute": "dishwasher_safe",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "stainless steel"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

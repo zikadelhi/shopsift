@@ -1,0 +1,121 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B037TTAT3Z",
+  "category": "smartphones",
+  "page": {
+    "title": "OnePlus Compact Smartphone Green",
+    "bullets": [
+      "Android operating system",
+      "5.4\" display",
+      "6GB RAM",
+      "128GB storage",
+      "3200mAh battery",
+      "12MP camera",
+      "IP68 water resistant"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Motorola"
+      },
+      {
+        "key": "RAM",
+        "value": "6 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "128 GB"
+      },
+      {
+        "key": "Screen Size",
+        "value": "5.4 inches"
+      },
+      {
+        "key": "Battery",
+        "value": "3200 mAh"
+      },
+      {
+        "key": "Camera",
+        "value": "12 MP"
+      },
+      {
+        "key": "OS",
+        "value": "Android"
+      },
+      {
+        "key": "Water Resistant",
+        "value": "IP68"
+      },
+      {
+        "key": "5G",
+        "value": "Yes"
+      },
+      {
+        "key": "Wireless Charging",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "RAM >= 6GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 6,
+      "unit": "GB",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "RAM >= 14GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 14,
+      "unit": "GB",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Screen >= 5.4\"",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 5.4,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Battery >= 3200mAh",
+      "attribute": "battery",
+      "type": "number",
+      "operator": ">=",
+      "value": 3200,
+      "unit": "mAh",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Battery >= 5200mAh",
+      "attribute": "battery",
+      "type": "number",
+      "operator": ">=",
+      "value": 5200,
+      "unit": "mAh",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Water Resistant",
+      "attribute": "water_resistant",
+      "type": "text",
+      "operator": "!=",
+      "value": "No",
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

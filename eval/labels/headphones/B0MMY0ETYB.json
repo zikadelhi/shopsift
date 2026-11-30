@@ -1,0 +1,91 @@
+{
+  "store": "amazon.com",
+  "productId": "B0MMY0ETYB",
+  "category": "headphones",
+  "page": {
+    "title": "Sony Sport Wireless Earbuds Black",
+    "bullets": [
+      "Up to 10h battery life",
+      "5.3 Bluetooth",
+      "High-fidelity audio",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Sennheiser"
+      },
+      {
+        "key": "Battery Life",
+        "value": "10 hours"
+      },
+      {
+        "key": "Weight",
+        "value": "49 g"
+      },
+      {
+        "key": "Connectivity",
+        "value": "Bluetooth 5.3"
+      },
+      {
+        "key": "ANC",
+        "value": "No"
+      },
+      {
+        "key": "Foldable",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Battery >= 8h",
+      "attribute": "battery_life",
+      "type": "number",
+      "operator": ">=",
+      "value": 8,
+      "unit": "h",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Battery >= 20h",
+      "attribute": "battery_life",
+      "type": "number",
+      "operator": ">=",
+      "value": 20,
+      "unit": "h",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Weight <= 65g",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 65,
+      "unit": "g",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Active Noise Cancelling",
+      "attribute": "anc",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Wireless",
+      "attribute": "wireless",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

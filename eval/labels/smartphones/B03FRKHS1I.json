@@ -1,0 +1,120 @@
+{
+  "store": "amazon.com",
+  "productId": "B03FRKHS1I",
+  "category": "smartphones",
+  "page": {
+    "title": "Apple Budget Smartphone Black",
+    "bullets": [
+      "Android operating system",
+      "6.5\" display",
+      "4GB RAM",
+      "64GB storage",
+      "5000mAh battery",
+      "12MP camera"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Sony"
+      },
+      {
+        "key": "RAM",
+        "value": "4 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "64 GB"
+      },
+      {
+        "key": "Screen Size",
+        "value": "6.5 inches"
+      },
+      {
+        "key": "Battery",
+        "value": "5000 mAh"
+      },
+      {
+        "key": "Camera",
+        "value": "12 MP"
+      },
+      {
+        "key": "OS",
+        "value": "Android"
+      },
+      {
+        "key": "Water Resistant",
+        "value": "No"
+      },
+      {
+        "key": "5G",
+        "value": "Yes"
+      },
+      {
+        "key": "Wireless Charging",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "RAM >= 4GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 4,
+      "unit": "GB",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "RAM >= 12GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 12,
+      "unit": "GB",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Screen >= 6.5\"",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 6.5,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Battery >= 5000mAh",
+      "attribute": "battery",
+      "type": "number",
+      "operator": ">=",
+      "value": 5000,
+      "unit": "mAh",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Battery >= 7000mAh",
+      "attribute": "battery",
+      "type": "number",
+      "operator": ">=",
+      "value": 7000,
+      "unit": "mAh",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Water Resistant",
+      "attribute": "water_resistant",
+      "type": "text",
+      "operator": "!=",
+      "value": "No",
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": true
+}

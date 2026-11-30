@@ -1,0 +1,42 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0AH3TR4HN",
+  "category": "garden",
+  "page": {
+    "title": "Bosch Garden Tool Set Pro Series",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Bosch"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "3.7 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "3 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

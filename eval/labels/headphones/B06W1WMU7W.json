@@ -1,0 +1,66 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B06W1WMU7W",
+  "category": "headphones",
+  "page": {
+    "title": "Bose Over-Ear Wired Headphones White Limited",
+    "bullets": [
+      "Up to nullh battery life",
+      "High-fidelity audio",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Jabra"
+      },
+      {
+        "key": "Battery Life",
+        "value": "null hours"
+      },
+      {
+        "key": "Weight",
+        "value": "299 g"
+      },
+      {
+        "key": "ANC",
+        "value": "No"
+      },
+      {
+        "key": "Foldable",
+        "value": "No"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Weight <= 350g",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 350,
+      "unit": "g",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Active Noise Cancelling",
+      "attribute": "anc",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Wired Connection",
+      "attribute": "wired",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,66 @@
+{
+  "store": "amazon.com",
+  "productId": "B0TO57UK9R",
+  "category": "headphones",
+  "page": {
+    "title": "Sony Over-Ear Wired Headphones Black",
+    "bullets": [
+      "Up to nullh battery life",
+      "High-fidelity audio",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Jabra"
+      },
+      {
+        "key": "Battery Life",
+        "value": "null hours"
+      },
+      {
+        "key": "Weight",
+        "value": "301 g"
+      },
+      {
+        "key": "ANC",
+        "value": "No"
+      },
+      {
+        "key": "Foldable",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Weight <= 350g",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 350,
+      "unit": "g",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Active Noise Cancelling",
+      "attribute": "anc",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Wired Connection",
+      "attribute": "wired",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

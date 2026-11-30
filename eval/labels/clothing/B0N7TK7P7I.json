@@ -1,0 +1,97 @@
+{
+  "store": "amazon.com",
+  "productId": "B0N7TK7P7I",
+  "category": "clothing",
+  "page": {
+    "title": "Nike Sweater Black",
+    "bullets": [
+      "cashmere blend material",
+      "Slim Fit",
+      "Available in sizes XS, S, M, L, XL",
+      "Insulated for warmth",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Lululemon"
+      },
+      {
+        "key": "Category",
+        "value": "tops"
+      },
+      {
+        "key": "Material",
+        "value": "cashmere blend"
+      },
+      {
+        "key": "Fit",
+        "value": "Slim Fit"
+      },
+      {
+        "key": "Available Sizes",
+        "value": "XS, S, M, L, XL"
+      },
+      {
+        "key": "Size Shown",
+        "value": "XS"
+      },
+      {
+        "key": "Waterproof",
+        "value": "No"
+      },
+      {
+        "key": "Insulated",
+        "value": "Yes"
+      },
+      {
+        "key": "Machine Washable",
+        "value": "No"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "wool",
+        "cotton",
+        "cashmere blend",
+        "acrylic"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Waterproof",
+      "attribute": "waterproof",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Machine Washable",
+      "attribute": "machine_washable",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Insulated",
+      "attribute": "insulated",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

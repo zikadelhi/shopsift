@@ -1,0 +1,110 @@
+{
+  "store": "amazon.com",
+  "productId": "B0CUJ1XOKX",
+  "category": "laptops",
+  "page": {
+    "title": "ASUS Workstation Laptop Midnight Blue",
+    "bullets": [
+      "Intel i9 processor",
+      "64GB RAM",
+      "2048GB SSD",
+      "15.6\" display",
+      "NVIDIA RTX A2000",
+      "Up to 13h battery life"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "MSI"
+      },
+      {
+        "key": "RAM",
+        "value": "64 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "2048 GB SSD"
+      },
+      {
+        "key": "Processor",
+        "value": "Intel i9"
+      },
+      {
+        "key": "Screen Size",
+        "value": "15.6 inches"
+      },
+      {
+        "key": "Weight",
+        "value": "3.7 kg"
+      },
+      {
+        "key": "GPU",
+        "value": "NVIDIA RTX A2000"
+      },
+      {
+        "key": "Battery Life",
+        "value": "8 hours"
+      },
+      {
+        "key": "Touchscreen",
+        "value": "Yes"
+      },
+      {
+        "key": "Backlit Keyboard",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "RAM >= 64GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 64,
+      "unit": "GB",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "RAM >= 80GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 80,
+      "unit": "GB",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Screen >= 15.6\"",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 15.6,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Weight <= 4.2kg",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 4.2,
+      "unit": "kg",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Dedicated GPU",
+      "attribute": "gpu",
+      "type": "text",
+      "operator": "!=",
+      "value": "Integrated",
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,86 @@
+{
+  "store": "amazon.com",
+  "productId": "B0QVQKT33Y",
+  "category": "kitchen_appliances",
+  "page": {
+    "title": "Instant Food Processor Stainless Steel",
+    "bullets": [
+      "700W motor",
+      "capacity: 7",
+      "speed: 3",
+      "Easy to clean",
+      "Compact design"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Instant"
+      },
+      {
+        "key": "Power",
+        "value": "700 W"
+      },
+      {
+        "key": "Capacity",
+        "value": "7"
+      },
+      {
+        "key": "Speed",
+        "value": "3"
+      },
+      {
+        "key": "Material",
+        "value": "Ceramic"
+      },
+      {
+        "key": "Dishwasher Safe Parts",
+        "value": "No"
+      },
+      {
+        "key": "Warranty",
+        "value": "3 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Power >= 700W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 700,
+      "unit": "W",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Power >= 1200W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 1200,
+      "unit": "W",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Capacity >= 7",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 7,
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Capacity >= 9",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 9,
+      "importance": "nice",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,42 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0LKNLU436",
+  "category": "garden",
+  "page": {
+    "title": "Stihl Solar Garden Lights Dual Battery Kit",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Husqvarna"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "2.6 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "3 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,42 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B09PLPOTWO",
+  "category": "garden",
+  "page": {
+    "title": "DeWalt Garden Tool Set Tool Only",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Makita"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "5.1 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "3 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

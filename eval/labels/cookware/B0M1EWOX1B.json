@@ -1,0 +1,83 @@
+{
+  "store": "amazon.com",
+  "productId": "B0M1EWOX1B",
+  "category": "cookware",
+  "page": {
+    "title": "WMF Stockpot Premium Line",
+    "bullets": [
+      "stainless steel construction",
+      "Available in 6, 8, 10, 12L sizes",
+      "Dishwasher safe",
+      "Even heat distribution"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "All-Clad"
+      },
+      {
+        "key": "Material",
+        "value": "stainless steel"
+      },
+      {
+        "key": "Capacity",
+        "value": "6 Litres"
+      },
+      {
+        "key": "Weight",
+        "value": "2.8 kg"
+      },
+      {
+        "key": "Dishwasher Safe",
+        "value": "Yes"
+      },
+      {
+        "key": "Oven Safe",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Capacity >= 10L",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 10,
+      "unit": "L",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Capacity > 12L",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 14,
+      "unit": "L",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Dishwasher Safe",
+      "attribute": "dishwasher_safe",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "stainless steel"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

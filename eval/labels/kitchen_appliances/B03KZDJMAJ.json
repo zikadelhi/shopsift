@@ -1,0 +1,81 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B03KZDJMAJ",
+  "category": "kitchen_appliances",
+  "page": {
+    "title": "Instant Toaster Stainless Steel",
+    "bullets": [
+      "1600W motor",
+      "slots: 4",
+      "Easy to clean",
+      "Compact design"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Instant"
+      },
+      {
+        "key": "Power",
+        "value": "1600 W"
+      },
+      {
+        "key": "Slots",
+        "value": "4"
+      },
+      {
+        "key": "Material",
+        "value": "Plastic"
+      },
+      {
+        "key": "Dishwasher Safe Parts",
+        "value": "No"
+      },
+      {
+        "key": "Warranty",
+        "value": "2 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Power >= 1600W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 1600,
+      "unit": "W",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Power >= 2100W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 2100,
+      "unit": "W",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Slots >= 4",
+      "attribute": "slots",
+      "type": "number",
+      "operator": ">=",
+      "value": 4,
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Slots >= 6",
+      "attribute": "slots",
+      "type": "number",
+      "operator": ">=",
+      "value": 6,
+      "importance": "nice",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

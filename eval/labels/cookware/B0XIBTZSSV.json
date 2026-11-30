@@ -1,0 +1,85 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0XIBTZSSV",
+  "category": "cookware",
+  "page": {
+    "title": "Fissler Baking Tray Chef's Choice",
+    "bullets": [
+      "non-stick construction",
+      "Sizes from 30cm to 40cm",
+      "Dishwasher safe",
+      "Even heat distribution"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Cuisinart"
+      },
+      {
+        "key": "Material",
+        "value": "non-stick"
+      },
+      {
+        "key": "Diameter",
+        "value": "35 cm"
+      },
+      {
+        "key": "Weight",
+        "value": "0.8 kg"
+      },
+      {
+        "key": "Dishwasher Safe",
+        "value": "Yes"
+      },
+      {
+        "key": "Oven Safe",
+        "value": "No"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Diameter >= 30cm",
+      "attribute": "diameter",
+      "type": "number",
+      "operator": ">=",
+      "value": 30,
+      "unit": "cm",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Diameter <= 26cm",
+      "attribute": "diameter",
+      "type": "number",
+      "operator": "<=",
+      "value": 26,
+      "unit": "cm",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Dishwasher Safe",
+      "attribute": "dishwasher_safe",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "non-stick",
+        "silicone",
+        "stainless steel"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,86 @@
+{
+  "store": "amazon.com",
+  "productId": "B00BBFFWMO",
+  "category": "kitchen_appliances",
+  "page": {
+    "title": "DeLonghi Stand Mixer Matte Black",
+    "bullets": [
+      "300W motor",
+      "bowl: 4.5",
+      "speed: 12",
+      "Easy to clean",
+      "Compact design"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "DeLonghi"
+      },
+      {
+        "key": "Power",
+        "value": "300 W"
+      },
+      {
+        "key": "Bowl",
+        "value": "4.5"
+      },
+      {
+        "key": "Speed",
+        "value": "12"
+      },
+      {
+        "key": "Material",
+        "value": "Glass"
+      },
+      {
+        "key": "Dishwasher Safe Parts",
+        "value": "Yes"
+      },
+      {
+        "key": "Warranty",
+        "value": "4 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Power >= 300W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 300,
+      "unit": "W",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Power >= 800W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 800,
+      "unit": "W",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Bowl >= 4.5",
+      "attribute": "bowl",
+      "type": "number",
+      "operator": ">=",
+      "value": 4.5,
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Bowl >= 6.5",
+      "attribute": "bowl",
+      "type": "number",
+      "operator": ">=",
+      "value": 6.5,
+      "importance": "nice",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,42 @@
+{
+  "store": "amazon.com",
+  "productId": "B0N1YHT08J",
+  "category": "garden",
+  "page": {
+    "title": "Makita Garden Tool Set Tool Only",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Bosch"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "5.3 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "4 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

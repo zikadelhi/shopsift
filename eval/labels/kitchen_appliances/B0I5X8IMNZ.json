@@ -1,0 +1,86 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0I5X8IMNZ",
+  "category": "kitchen_appliances",
+  "page": {
+    "title": "Instant Stand Mixer Silver",
+    "bullets": [
+      "300W motor",
+      "bowl: 4.5",
+      "speed: 12",
+      "Easy to clean",
+      "Compact design"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Philips"
+      },
+      {
+        "key": "Power",
+        "value": "300 W"
+      },
+      {
+        "key": "Bowl",
+        "value": "4.5"
+      },
+      {
+        "key": "Speed",
+        "value": "12"
+      },
+      {
+        "key": "Material",
+        "value": "Glass"
+      },
+      {
+        "key": "Dishwasher Safe Parts",
+        "value": "Yes"
+      },
+      {
+        "key": "Warranty",
+        "value": "3 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Power >= 300W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 300,
+      "unit": "W",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Power >= 800W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 800,
+      "unit": "W",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Bowl >= 4.5",
+      "attribute": "bowl",
+      "type": "number",
+      "operator": ">=",
+      "value": 4.5,
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Bowl >= 6.5",
+      "attribute": "bowl",
+      "type": "number",
+      "operator": ">=",
+      "value": 6.5,
+      "importance": "nice",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

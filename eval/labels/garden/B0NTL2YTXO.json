@@ -1,0 +1,42 @@
+{
+  "store": "amazon.com",
+  "productId": "B0NTL2YTXO",
+  "category": "garden",
+  "page": {
+    "title": "Ryobi Solar Garden Lights Pro Series",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Ryobi"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "7 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "4 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": true
+}

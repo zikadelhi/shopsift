@@ -1,0 +1,122 @@
+{
+  "store": "amazon.com",
+  "productId": "B0KOMBA935",
+  "category": "smartphones",
+  "page": {
+    "title": "Sony Mid-Range Smartphone Green",
+    "bullets": [
+      "Android operating system",
+      "6.5\" display",
+      "8GB RAM",
+      "256GB storage",
+      "5000mAh battery",
+      "48MP camera",
+      "IP68 water resistant",
+      "5G connectivity"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Sony"
+      },
+      {
+        "key": "RAM",
+        "value": "8 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "256 GB"
+      },
+      {
+        "key": "Screen Size",
+        "value": "6.5 inches"
+      },
+      {
+        "key": "Battery",
+        "value": "5000 mAh"
+      },
+      {
+        "key": "Camera",
+        "value": "48 MP"
+      },
+      {
+        "key": "OS",
+        "value": "Android"
+      },
+      {
+        "key": "Water Resistant",
+        "value": "IP68"
+      },
+      {
+        "key": "5G",
+        "value": "Yes"
+      },
+      {
+        "key": "Wireless Charging",
+        "value": "No"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "RAM >= 8GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 8,
+      "unit": "GB",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "RAM >= 16GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 16,
+      "unit": "GB",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Screen >= 6.5\"",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 6.5,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Battery >= 5000mAh",
+      "attribute": "battery",
+      "type": "number",
+      "operator": ">=",
+      "value": 5000,
+      "unit": "mAh",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Battery >= 7000mAh",
+      "attribute": "battery",
+      "type": "number",
+      "operator": ">=",
+      "value": 7000,
+      "unit": "mAh",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Water Resistant",
+      "attribute": "water_resistant",
+      "type": "text",
+      "operator": "!=",
+      "value": "No",
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

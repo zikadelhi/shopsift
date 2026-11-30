@@ -1,0 +1,42 @@
+{
+  "store": "amazon.com",
+  "productId": "B0B4Z5JW8H",
+  "category": "garden",
+  "page": {
+    "title": "Makita Garden Tool Set 4.0Ah Battery Kit",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "WORX"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "5.6 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "5 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

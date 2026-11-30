@@ -1,0 +1,101 @@
+{
+  "store": "amazon.com",
+  "productId": "B0CCV1E9LS",
+  "category": "laptops",
+  "page": {
+    "title": "Microsoft Chromebook Midnight Blue",
+    "bullets": [
+      "MediaTek processor",
+      "4GB RAM",
+      "64GB SSD",
+      "14\" display",
+      "Integrated graphics",
+      "Up to 11h battery life"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Acer"
+      },
+      {
+        "key": "RAM",
+        "value": "4 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "64 GB SSD"
+      },
+      {
+        "key": "Processor",
+        "value": "MediaTek"
+      },
+      {
+        "key": "Screen Size",
+        "value": "14 inches"
+      },
+      {
+        "key": "Weight",
+        "value": "1.1 kg"
+      },
+      {
+        "key": "GPU",
+        "value": "Integrated"
+      },
+      {
+        "key": "Battery Life",
+        "value": "6 hours"
+      },
+      {
+        "key": "Touchscreen",
+        "value": "No"
+      },
+      {
+        "key": "Backlit Keyboard",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "RAM >= 4GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 4,
+      "unit": "GB",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "RAM >= 20GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 20,
+      "unit": "GB",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Screen >= 14\"",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 14,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Weight <= 1.6kg",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 1.6,
+      "unit": "kg",
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,93 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0JN2DQW1T",
+  "category": "tv",
+  "page": {
+    "title": "TCL FHD Smart TV 43\" Class",
+    "bullets": [
+      "43-inch LED display",
+      "Full HD resolution at 60Hz",
+      "HDR10",
+      "Smart TV with streaming apps"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Samsung"
+      },
+      {
+        "key": "Screen Size",
+        "value": "43 Inches"
+      },
+      {
+        "key": "Resolution",
+        "value": "Full HD"
+      },
+      {
+        "key": "Refresh Rate",
+        "value": "60 Hz"
+      },
+      {
+        "key": "Panel Type",
+        "value": "LED"
+      },
+      {
+        "key": "HDR",
+        "value": "HDR10"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Screen >= 43in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 43,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Screen >= 53in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 53,
+      "unit": "in",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Resolution Match",
+      "attribute": "resolution",
+      "type": "text",
+      "operator": "=",
+      "value": "Full HD",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Refresh >= 60Hz",
+      "attribute": "refresh_rate",
+      "type": "number",
+      "operator": ">=",
+      "value": 60,
+      "unit": "Hz",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "HDR Support",
+      "attribute": "hdr",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "HDR10"
+      ],
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

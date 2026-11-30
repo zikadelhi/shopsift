@@ -1,0 +1,94 @@
+{
+  "store": "amazon.com",
+  "productId": "B0VL60WLJG",
+  "category": "tv",
+  "page": {
+    "title": "Sony LED Smart TV 50-inch",
+    "bullets": [
+      "50-inch LED display",
+      "4K resolution at 60Hz",
+      "HLG",
+      "Smart TV with streaming apps"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Vizio"
+      },
+      {
+        "key": "Screen Size",
+        "value": "50 Inches"
+      },
+      {
+        "key": "Resolution",
+        "value": "4K"
+      },
+      {
+        "key": "Refresh Rate",
+        "value": "60 Hz"
+      },
+      {
+        "key": "Panel Type",
+        "value": "LED"
+      },
+      {
+        "key": "HDR",
+        "value": "HLG"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Screen >= 50in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 50,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Screen >= 60in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 60,
+      "unit": "in",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Resolution Match",
+      "attribute": "resolution",
+      "type": "text",
+      "operator": "=",
+      "value": "4K",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Refresh >= 60Hz",
+      "attribute": "refresh_rate",
+      "type": "number",
+      "operator": ">=",
+      "value": 60,
+      "unit": "Hz",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "HDR Support",
+      "attribute": "hdr",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "HDR10",
+        "HLG"
+      ],
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

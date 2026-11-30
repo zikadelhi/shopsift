@@ -1,0 +1,97 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B00IKIBTA5",
+  "category": "clothing",
+  "page": {
+    "title": "The North Face Winter Coat Navy",
+    "bullets": [
+      "down material",
+      "Regular Fit",
+      "Available in sizes S, M, L, XL, XXL",
+      "Waterproof construction",
+      "Insulated for warmth",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Patagonia"
+      },
+      {
+        "key": "Category",
+        "value": "outerwear"
+      },
+      {
+        "key": "Material",
+        "value": "down"
+      },
+      {
+        "key": "Fit",
+        "value": "Regular Fit"
+      },
+      {
+        "key": "Available Sizes",
+        "value": "S, M, L, XL, XXL"
+      },
+      {
+        "key": "Size Shown",
+        "value": "XL"
+      },
+      {
+        "key": "Waterproof",
+        "value": "Yes"
+      },
+      {
+        "key": "Insulated",
+        "value": "Yes"
+      },
+      {
+        "key": "Machine Washable",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "nylon",
+        "wool",
+        "down"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Waterproof",
+      "attribute": "waterproof",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Machine Washable",
+      "attribute": "machine_washable",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Insulated",
+      "attribute": "insulated",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

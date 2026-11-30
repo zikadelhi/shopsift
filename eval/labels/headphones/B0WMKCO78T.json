@@ -1,0 +1,92 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0WMKCO78T",
+  "category": "headphones",
+  "page": {
+    "title": "Beats Noise Cancelling Headphones Rose Gold",
+    "bullets": [
+      "Active Noise Cancellation",
+      "Up to 45h battery life",
+      "5.2 Bluetooth",
+      "High-fidelity audio",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Audio-Technica"
+      },
+      {
+        "key": "Battery Life",
+        "value": "45 hours"
+      },
+      {
+        "key": "Weight",
+        "value": "254 g"
+      },
+      {
+        "key": "Connectivity",
+        "value": "Bluetooth 5.2"
+      },
+      {
+        "key": "ANC",
+        "value": "Yes"
+      },
+      {
+        "key": "Foldable",
+        "value": "No"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Battery >= 25h",
+      "attribute": "battery_life",
+      "type": "number",
+      "operator": ">=",
+      "value": 25,
+      "unit": "h",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Battery >= 55h",
+      "attribute": "battery_life",
+      "type": "number",
+      "operator": ">=",
+      "value": 55,
+      "unit": "h",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Weight <= 280g",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 280,
+      "unit": "g",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Active Noise Cancelling",
+      "attribute": "anc",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Wireless",
+      "attribute": "wireless",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

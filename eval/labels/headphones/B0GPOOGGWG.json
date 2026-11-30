@@ -1,0 +1,91 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0GPOOGGWG",
+  "category": "headphones",
+  "page": {
+    "title": "Audio-Technica Gaming Headset Rose Gold",
+    "bullets": [
+      "Up to 30h battery life",
+      "5.0 Bluetooth",
+      "High-fidelity audio",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Apple"
+      },
+      {
+        "key": "Battery Life",
+        "value": "30 hours"
+      },
+      {
+        "key": "Weight",
+        "value": "326 g"
+      },
+      {
+        "key": "Connectivity",
+        "value": "Bluetooth 5.0"
+      },
+      {
+        "key": "ANC",
+        "value": "No"
+      },
+      {
+        "key": "Foldable",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Battery >= 20h",
+      "attribute": "battery_life",
+      "type": "number",
+      "operator": ">=",
+      "value": 20,
+      "unit": "h",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Battery >= 40h",
+      "attribute": "battery_life",
+      "type": "number",
+      "operator": ">=",
+      "value": 40,
+      "unit": "h",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Weight <= 400g",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 400,
+      "unit": "g",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Active Noise Cancelling",
+      "attribute": "anc",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Wired Connection",
+      "attribute": "wired",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

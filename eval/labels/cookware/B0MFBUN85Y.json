@@ -1,0 +1,84 @@
+{
+  "store": "amazon.com",
+  "productId": "B0MFBUN85Y",
+  "category": "cookware",
+  "page": {
+    "title": "WMF Wok Professional Series",
+    "bullets": [
+      "carbon steel construction",
+      "Sizes from 28cm to 36cm",
+      "Dishwasher safe",
+      "Even heat distribution"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Lodge"
+      },
+      {
+        "key": "Material",
+        "value": "carbon steel"
+      },
+      {
+        "key": "Diameter",
+        "value": "36 cm"
+      },
+      {
+        "key": "Weight",
+        "value": "1.4 kg"
+      },
+      {
+        "key": "Dishwasher Safe",
+        "value": "Yes"
+      },
+      {
+        "key": "Oven Safe",
+        "value": "No"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Diameter >= 28cm",
+      "attribute": "diameter",
+      "type": "number",
+      "operator": ">=",
+      "value": 28,
+      "unit": "cm",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Diameter <= 24cm",
+      "attribute": "diameter",
+      "type": "number",
+      "operator": "<=",
+      "value": 24,
+      "unit": "cm",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Dishwasher Safe",
+      "attribute": "dishwasher_safe",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "carbon steel",
+        "stainless steel"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,95 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B05RIW2AZI",
+  "category": "clothing",
+  "page": {
+    "title": "Patagonia Track Pants Charcoal",
+    "bullets": [
+      "polyester material",
+      "Slim Fit",
+      "Available in sizes S, M, L, XL, XXL",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Columbia"
+      },
+      {
+        "key": "Category",
+        "value": "bottoms"
+      },
+      {
+        "key": "Material",
+        "value": "polyester"
+      },
+      {
+        "key": "Fit",
+        "value": "Slim Fit"
+      },
+      {
+        "key": "Available Sizes",
+        "value": "S, M, L, XL, XXL"
+      },
+      {
+        "key": "Size Shown",
+        "value": "XL"
+      },
+      {
+        "key": "Waterproof",
+        "value": "No"
+      },
+      {
+        "key": "Insulated",
+        "value": "No"
+      },
+      {
+        "key": "Machine Washable",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "polyester",
+        "nylon",
+        "spandex blend"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Waterproof",
+      "attribute": "waterproof",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Machine Washable",
+      "attribute": "machine_washable",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Not Insulated",
+      "attribute": "insulated",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

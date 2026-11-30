@@ -1,0 +1,82 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0RY0YSZEW",
+  "category": "garden",
+  "page": {
+    "title": "Husqvarna String Trimmer Dual Battery Kit",
+    "bullets": [
+      "36W motor",
+      "18V battery compatible",
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Husqvarna"
+      },
+      {
+        "key": "Power",
+        "value": "36 W"
+      },
+      {
+        "key": "Battery",
+        "value": "18 V"
+      },
+      {
+        "key": "Cordless",
+        "value": "Yes"
+      },
+      {
+        "key": "Weight",
+        "value": "3.6 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "2 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Power >= 36W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 36,
+      "unit": "W",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Power >= 236W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 236,
+      "unit": "W",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Battery >= 18V",
+      "attribute": "battery_voltage",
+      "type": "number",
+      "operator": ">=",
+      "value": 18,
+      "unit": "V",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

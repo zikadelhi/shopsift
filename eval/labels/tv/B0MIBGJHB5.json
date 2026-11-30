@@ -1,0 +1,100 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0MIBGJHB5",
+  "category": "tv",
+  "page": {
+    "title": "LG OLED Smart TV 83\" Class",
+    "bullets": [
+      "83-inch OLED display",
+      "4K resolution at 144Hz",
+      "HLG",
+      "Smart TV with streaming apps",
+      "120Hz+ for gaming"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Hisense"
+      },
+      {
+        "key": "Screen Size",
+        "value": "83 Inches"
+      },
+      {
+        "key": "Resolution",
+        "value": "4K"
+      },
+      {
+        "key": "Refresh Rate",
+        "value": "144 Hz"
+      },
+      {
+        "key": "Panel Type",
+        "value": "OLED"
+      },
+      {
+        "key": "HDR",
+        "value": "HLG"
+      },
+      {
+        "key": "HDMI 2.1",
+        "value": "4 ports"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Screen >= 83in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 83,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Screen >= 93in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 93,
+      "unit": "in",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Resolution Match",
+      "attribute": "resolution",
+      "type": "text",
+      "operator": "=",
+      "value": "4K",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Refresh >= 144Hz",
+      "attribute": "refresh_rate",
+      "type": "number",
+      "operator": ">=",
+      "value": 144,
+      "unit": "Hz",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "HDR Support",
+      "attribute": "hdr",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "Dolby Vision",
+        "HDR10+",
+        "HLG"
+      ],
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,98 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0AKZ579QU",
+  "category": "clothing",
+  "page": {
+    "title": "Nike Jacket Black",
+    "bullets": [
+      "polyester material",
+      "Relaxed Fit",
+      "Available in sizes XS, S, M, L, XL",
+      "Waterproof construction",
+      "Insulated for warmth",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Nike"
+      },
+      {
+        "key": "Category",
+        "value": "outerwear"
+      },
+      {
+        "key": "Material",
+        "value": "polyester"
+      },
+      {
+        "key": "Fit",
+        "value": "Relaxed Fit"
+      },
+      {
+        "key": "Available Sizes",
+        "value": "XS, S, M, L, XL"
+      },
+      {
+        "key": "Size Shown",
+        "value": "S"
+      },
+      {
+        "key": "Waterproof",
+        "value": "Yes"
+      },
+      {
+        "key": "Insulated",
+        "value": "Yes"
+      },
+      {
+        "key": "Machine Washable",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "nylon",
+        "polyester",
+        "leather",
+        "softshell"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Waterproof",
+      "attribute": "waterproof",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Machine Washable",
+      "attribute": "machine_washable",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Insulated",
+      "attribute": "insulated",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

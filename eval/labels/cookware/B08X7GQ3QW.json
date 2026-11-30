@@ -1,0 +1,62 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B08X7GQ3QW",
+  "category": "cookware",
+  "page": {
+    "title": "Tefal Jamie Oliver Sagano Stainless Steel Pressure Cooker 6L",
+    "bullets": [
+      "Stainless steel construction",
+      "6 litre capacity",
+      "Safe locking mechanism",
+      "Dishwasher safe parts"
+    ],
+    "rows": [
+      { "key": "Brand", "value": "Tefal" },
+      { "key": "Capacity", "value": "6 Litres" },
+      { "key": "Material", "value": "Stainless Steel" },
+      { "key": "Colour", "value": "Silver" },
+      { "key": "Dishwasher Safe", "value": "Yes" }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Capacity",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 5,
+      "unit": "L",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Material",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": ["stainless steel", "steel"],
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Dishwasher Safe",
+      "attribute": "dishwasher_safe",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Capacity > 10L",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 10,
+      "unit": "L",
+      "importance": "nice",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

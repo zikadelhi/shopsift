@@ -1,0 +1,99 @@
+{
+  "store": "amazon.com",
+  "productId": "B05Z345U2I",
+  "category": "tv",
+  "page": {
+    "title": "Samsung Gaming TV 65\" 4K",
+    "bullets": [
+      "65-inch OLED display",
+      "4K resolution at 144Hz",
+      "HDR10",
+      "Smart TV with streaming apps",
+      "120Hz+ for gaming"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Philips"
+      },
+      {
+        "key": "Screen Size",
+        "value": "65 Inches"
+      },
+      {
+        "key": "Resolution",
+        "value": "4K"
+      },
+      {
+        "key": "Refresh Rate",
+        "value": "144 Hz"
+      },
+      {
+        "key": "Panel Type",
+        "value": "OLED"
+      },
+      {
+        "key": "HDR",
+        "value": "HDR10"
+      },
+      {
+        "key": "HDMI 2.1",
+        "value": "3 ports"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Screen >= 65in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 65,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Screen >= 75in",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 75,
+      "unit": "in",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Resolution Match",
+      "attribute": "resolution",
+      "type": "text",
+      "operator": "=",
+      "value": "4K",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Refresh >= 144Hz",
+      "attribute": "refresh_rate",
+      "type": "number",
+      "operator": ">=",
+      "value": 144,
+      "unit": "Hz",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "HDR Support",
+      "attribute": "hdr",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "Dolby Vision",
+        "HDR10"
+      ],
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

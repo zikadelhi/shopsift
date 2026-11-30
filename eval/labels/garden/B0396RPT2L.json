@@ -1,0 +1,42 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0396RPT2L",
+  "category": "garden",
+  "page": {
+    "title": "Bosch Garden Tool Set 4.0Ah Battery Kit",
+    "bullets": [
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Makita"
+      },
+      {
+        "key": "Cordless",
+        "value": "No"
+      },
+      {
+        "key": "Weight",
+        "value": "4.7 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "4 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

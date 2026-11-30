@@ -1,0 +1,84 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B019WVZ1RR",
+  "category": "cookware",
+  "page": {
+    "title": "Fissler Non-Stick Frying Pan Professional Series",
+    "bullets": [
+      "non-stick construction",
+      "Sizes from 24cm to 30cm",
+      "Dishwasher safe",
+      "Even heat distribution"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Lodge"
+      },
+      {
+        "key": "Material",
+        "value": "non-stick"
+      },
+      {
+        "key": "Diameter",
+        "value": "24 cm"
+      },
+      {
+        "key": "Weight",
+        "value": "1.2 kg"
+      },
+      {
+        "key": "Dishwasher Safe",
+        "value": "Yes"
+      },
+      {
+        "key": "Oven Safe",
+        "value": "No"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Diameter >= 24cm",
+      "attribute": "diameter",
+      "type": "number",
+      "operator": ">=",
+      "value": 24,
+      "unit": "cm",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Diameter <= 20cm",
+      "attribute": "diameter",
+      "type": "number",
+      "operator": "<=",
+      "value": 20,
+      "unit": "cm",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Dishwasher Safe",
+      "attribute": "dishwasher_safe",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "non-stick",
+        "ceramic"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

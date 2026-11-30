@@ -1,0 +1,94 @@
+{
+  "store": "amazon.com",
+  "productId": "B0N9CS8A6F",
+  "category": "clothing",
+  "page": {
+    "title": "Columbia Jeans Navy",
+    "bullets": [
+      "stretch denim material",
+      "Athletic Fit",
+      "Available in sizes 28, 30, 32, 34, 36, 38",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Lululemon"
+      },
+      {
+        "key": "Category",
+        "value": "bottoms"
+      },
+      {
+        "key": "Material",
+        "value": "stretch denim"
+      },
+      {
+        "key": "Fit",
+        "value": "Athletic Fit"
+      },
+      {
+        "key": "Available Sizes",
+        "value": "28, 30, 32, 34, 36, 38"
+      },
+      {
+        "key": "Size Shown",
+        "value": "30"
+      },
+      {
+        "key": "Waterproof",
+        "value": "No"
+      },
+      {
+        "key": "Insulated",
+        "value": "No"
+      },
+      {
+        "key": "Machine Washable",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "denim",
+        "stretch denim"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Waterproof",
+      "attribute": "waterproof",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Machine Washable",
+      "attribute": "machine_washable",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Not Insulated",
+      "attribute": "insulated",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

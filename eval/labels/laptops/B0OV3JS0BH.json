@@ -1,0 +1,101 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0OV3JS0BH",
+  "category": "laptops",
+  "page": {
+    "title": "MSI 2-in-1 Convertible Argon Grey",
+    "bullets": [
+      "AMD Ryzen 5 processor",
+      "8GB RAM",
+      "256GB SSD",
+      "13.3\" display",
+      "Integrated graphics",
+      "Up to 6h battery life"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Apple"
+      },
+      {
+        "key": "RAM",
+        "value": "8 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "256 GB SSD"
+      },
+      {
+        "key": "Processor",
+        "value": "AMD Ryzen 5"
+      },
+      {
+        "key": "Screen Size",
+        "value": "13.3 inches"
+      },
+      {
+        "key": "Weight",
+        "value": "1.4 kg"
+      },
+      {
+        "key": "GPU",
+        "value": "Integrated"
+      },
+      {
+        "key": "Battery Life",
+        "value": "9 hours"
+      },
+      {
+        "key": "Touchscreen",
+        "value": "Yes"
+      },
+      {
+        "key": "Backlit Keyboard",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "RAM >= 8GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 8,
+      "unit": "GB",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "RAM >= 24GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 24,
+      "unit": "GB",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Screen >= 13.3\"",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 13.3,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Weight <= 1.9kg",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 1.9,
+      "unit": "kg",
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

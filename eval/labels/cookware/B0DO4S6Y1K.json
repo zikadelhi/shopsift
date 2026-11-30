@@ -1,0 +1,83 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0DO4S6Y1K",
+  "category": "cookware",
+  "page": {
+    "title": "WMF Pressure Cooker Essential Collection",
+    "bullets": [
+      "stainless steel construction",
+      "Available in 5, 6, 8L sizes",
+      "Dishwasher safe",
+      "Even heat distribution"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Lodge"
+      },
+      {
+        "key": "Material",
+        "value": "stainless steel"
+      },
+      {
+        "key": "Capacity",
+        "value": "8 Litres"
+      },
+      {
+        "key": "Weight",
+        "value": "3.6 kg"
+      },
+      {
+        "key": "Dishwasher Safe",
+        "value": "Yes"
+      },
+      {
+        "key": "Oven Safe",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Capacity >= 6L",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 6,
+      "unit": "L",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Capacity > 8L",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 10,
+      "unit": "L",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Dishwasher Safe",
+      "attribute": "dishwasher_safe",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "stainless steel"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,66 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0B9408KXL",
+  "category": "headphones",
+  "page": {
+    "title": "Jabra Studio Monitor Headphones Midnight Blue",
+    "bullets": [
+      "Up to nullh battery life",
+      "High-fidelity audio",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Beats"
+      },
+      {
+        "key": "Battery Life",
+        "value": "null hours"
+      },
+      {
+        "key": "Weight",
+        "value": "347 g"
+      },
+      {
+        "key": "ANC",
+        "value": "No"
+      },
+      {
+        "key": "Foldable",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Weight <= 400g",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 400,
+      "unit": "g",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Active Noise Cancelling",
+      "attribute": "anc",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Wired Connection",
+      "attribute": "wired",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

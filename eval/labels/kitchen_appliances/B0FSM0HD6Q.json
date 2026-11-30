@@ -1,0 +1,81 @@
+{
+  "store": "amazon.com",
+  "productId": "B0FSM0HD6Q",
+  "category": "kitchen_appliances",
+  "page": {
+    "title": "Instant Slow Cooker Silver",
+    "bullets": [
+      "400W motor",
+      "capacity: 6",
+      "Easy to clean",
+      "Compact design"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Breville"
+      },
+      {
+        "key": "Power",
+        "value": "400 W"
+      },
+      {
+        "key": "Capacity",
+        "value": "6"
+      },
+      {
+        "key": "Material",
+        "value": "Plastic"
+      },
+      {
+        "key": "Dishwasher Safe Parts",
+        "value": "Yes"
+      },
+      {
+        "key": "Warranty",
+        "value": "2 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Power >= 400W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 400,
+      "unit": "W",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Power >= 900W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 900,
+      "unit": "W",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Capacity >= 6",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 6,
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Capacity >= 8",
+      "attribute": "capacity",
+      "type": "number",
+      "operator": ">=",
+      "value": 8,
+      "importance": "nice",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

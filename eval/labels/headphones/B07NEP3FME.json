@@ -1,0 +1,66 @@
+{
+  "store": "amazon.com",
+  "productId": "B07NEP3FME",
+  "category": "headphones",
+  "page": {
+    "title": "Sennheiser Over-Ear Wired Headphones Rose Gold",
+    "bullets": [
+      "Up to nullh battery life",
+      "High-fidelity audio",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Beats"
+      },
+      {
+        "key": "Battery Life",
+        "value": "null hours"
+      },
+      {
+        "key": "Weight",
+        "value": "301 g"
+      },
+      {
+        "key": "ANC",
+        "value": "No"
+      },
+      {
+        "key": "Foldable",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Weight <= 350g",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 350,
+      "unit": "g",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Active Noise Cancelling",
+      "attribute": "anc",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Wired Connection",
+      "attribute": "wired",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

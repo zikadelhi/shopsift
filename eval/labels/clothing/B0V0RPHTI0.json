@@ -1,0 +1,96 @@
+{
+  "store": "amazon.com",
+  "productId": "B0V0RPHTI0",
+  "category": "clothing",
+  "page": {
+    "title": "The North Face Hoodie Navy",
+    "bullets": [
+      "polyester material",
+      "Slim Fit",
+      "Available in sizes S, M, L, XL, XXL",
+      "Insulated for warmth",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Levi's"
+      },
+      {
+        "key": "Category",
+        "value": "tops"
+      },
+      {
+        "key": "Material",
+        "value": "polyester"
+      },
+      {
+        "key": "Fit",
+        "value": "Slim Fit"
+      },
+      {
+        "key": "Available Sizes",
+        "value": "S, M, L, XL, XXL"
+      },
+      {
+        "key": "Size Shown",
+        "value": "XXL"
+      },
+      {
+        "key": "Waterproof",
+        "value": "No"
+      },
+      {
+        "key": "Insulated",
+        "value": "Yes"
+      },
+      {
+        "key": "Machine Washable",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Material Match",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": [
+        "cotton blend",
+        "fleece",
+        "polyester"
+      ],
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Waterproof",
+      "attribute": "waterproof",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Machine Washable",
+      "attribute": "machine_washable",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Insulated",
+      "attribute": "insulated",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

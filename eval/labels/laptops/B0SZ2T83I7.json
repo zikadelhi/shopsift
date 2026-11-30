@@ -1,0 +1,101 @@
+{
+  "store": "amazon.co.uk",
+  "productId": "B0SZ2T83I7",
+  "category": "laptops",
+  "page": {
+    "title": "Apple Budget Laptop Midnight Blue",
+    "bullets": [
+      "Intel N-series processor",
+      "4GB RAM",
+      "128GB SSD",
+      "14\" display",
+      "Integrated graphics",
+      "Up to 14h battery life"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "ASUS"
+      },
+      {
+        "key": "RAM",
+        "value": "4 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "128 GB SSD"
+      },
+      {
+        "key": "Processor",
+        "value": "Intel N-series"
+      },
+      {
+        "key": "Screen Size",
+        "value": "14 inches"
+      },
+      {
+        "key": "Weight",
+        "value": "1.9 kg"
+      },
+      {
+        "key": "GPU",
+        "value": "Integrated"
+      },
+      {
+        "key": "Battery Life",
+        "value": "14 hours"
+      },
+      {
+        "key": "Touchscreen",
+        "value": "Yes"
+      },
+      {
+        "key": "Backlit Keyboard",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "RAM >= 4GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 4,
+      "unit": "GB",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "RAM >= 20GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 20,
+      "unit": "GB",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Screen >= 14\"",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 14,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Weight <= 2.4kg",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 2.4,
+      "unit": "kg",
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

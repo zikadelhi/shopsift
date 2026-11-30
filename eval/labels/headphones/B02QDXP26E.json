@@ -1,0 +1,66 @@
+{
+  "store": "amazon.com",
+  "productId": "B02QDXP26E",
+  "category": "headphones",
+  "page": {
+    "title": "Sennheiser Studio Monitor Headphones Rose Gold",
+    "bullets": [
+      "Up to nullh battery life",
+      "High-fidelity audio",
+      "Comfortable fit"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Sennheiser"
+      },
+      {
+        "key": "Battery Life",
+        "value": "null hours"
+      },
+      {
+        "key": "Weight",
+        "value": "347 g"
+      },
+      {
+        "key": "ANC",
+        "value": "No"
+      },
+      {
+        "key": "Foldable",
+        "value": "No"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Weight <= 400g",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 400,
+      "unit": "g",
+      "importance": "nice",
+      "expected": "yes"
+    },
+    {
+      "label": "Active Noise Cancelling",
+      "attribute": "anc",
+      "type": "boolean",
+      "operator": "=",
+      "value": false,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Wired Connection",
+      "attribute": "wired",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

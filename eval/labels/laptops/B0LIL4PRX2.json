@@ -1,0 +1,101 @@
+{
+  "store": "amazon.com",
+  "productId": "B0LIL4PRX2",
+  "category": "laptops",
+  "page": {
+    "title": "Lenovo Business Laptop Matte Black",
+    "bullets": [
+      "Intel i7 processor",
+      "16GB RAM",
+      "512GB SSD",
+      "14\" display",
+      "Integrated graphics",
+      "Up to 6h battery life"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Dell"
+      },
+      {
+        "key": "RAM",
+        "value": "16 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "512 GB SSD"
+      },
+      {
+        "key": "Processor",
+        "value": "Intel i7"
+      },
+      {
+        "key": "Screen Size",
+        "value": "14 inches"
+      },
+      {
+        "key": "Weight",
+        "value": "1.5 kg"
+      },
+      {
+        "key": "GPU",
+        "value": "Integrated"
+      },
+      {
+        "key": "Battery Life",
+        "value": "16 hours"
+      },
+      {
+        "key": "Touchscreen",
+        "value": "Yes"
+      },
+      {
+        "key": "Backlit Keyboard",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "RAM >= 16GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 16,
+      "unit": "GB",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "RAM >= 32GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 32,
+      "unit": "GB",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Screen >= 14\"",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 14,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Weight <= 2kg",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 2,
+      "unit": "kg",
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

@@ -1,0 +1,101 @@
+{
+  "store": "amazon.com",
+  "productId": "B0THKU60TM",
+  "category": "laptops",
+  "page": {
+    "title": "Microsoft Ultrabook Matte Black",
+    "bullets": [
+      "AMD Ryzen 5 processor",
+      "32GB RAM",
+      "512GB SSD",
+      "14\" display",
+      "Integrated graphics",
+      "Up to 12h battery life"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Microsoft"
+      },
+      {
+        "key": "RAM",
+        "value": "32 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "512 GB SSD"
+      },
+      {
+        "key": "Processor",
+        "value": "AMD Ryzen 5"
+      },
+      {
+        "key": "Screen Size",
+        "value": "14 inches"
+      },
+      {
+        "key": "Weight",
+        "value": "1.2 kg"
+      },
+      {
+        "key": "GPU",
+        "value": "Integrated"
+      },
+      {
+        "key": "Battery Life",
+        "value": "10 hours"
+      },
+      {
+        "key": "Touchscreen",
+        "value": "No"
+      },
+      {
+        "key": "Backlit Keyboard",
+        "value": "Yes"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "RAM >= 32GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 32,
+      "unit": "GB",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "RAM >= 48GB",
+      "attribute": "ram",
+      "type": "number",
+      "operator": ">=",
+      "value": 48,
+      "unit": "GB",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Screen >= 14\"",
+      "attribute": "screen_size",
+      "type": "number",
+      "operator": ">=",
+      "value": 14,
+      "unit": "in",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Weight <= 1.7kg",
+      "attribute": "weight",
+      "type": "number",
+      "operator": "<=",
+      "value": 1.7,
+      "unit": "kg",
+      "importance": "nice",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

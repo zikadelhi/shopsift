@@ -1,0 +1,107 @@
+{
+  "store": "amazon.com",
+  "productId": "B0SJMRMB3P",
+  "category": "garden",
+  "page": {
+    "title": "Husqvarna Chainsaw Dual Battery Kit",
+    "bullets": [
+      "60W motor",
+      "36V battery compatible",
+      "14mm cutting width",
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Greenworks"
+      },
+      {
+        "key": "Power",
+        "value": "60 W"
+      },
+      {
+        "key": "Battery",
+        "value": "36 V"
+      },
+      {
+        "key": "Cutting Width",
+        "value": "14 mm"
+      },
+      {
+        "key": "Cordless",
+        "value": "Yes"
+      },
+      {
+        "key": "Weight",
+        "value": "6.2 kg"
+      },
+      {
+        "key": "Warranty",
+        "value": "4 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Power >= 60W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 60,
+      "unit": "W",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Power >= 260W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 260,
+      "unit": "W",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Battery >= 36V",
+      "attribute": "battery_voltage",
+      "type": "number",
+      "operator": ">=",
+      "value": 36,
+      "unit": "V",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Cut >= 14mm",
+      "attribute": "cutting_width",
+      "type": "number",
+      "operator": ">=",
+      "value": 14,
+      "unit": "mm",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Cut >= 24mm",
+      "attribute": "cutting_width",
+      "type": "number",
+      "operator": ">=",
+      "value": 24,
+      "unit": "mm",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}

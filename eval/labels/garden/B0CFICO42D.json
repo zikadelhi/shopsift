@@ -1,0 +1,115 @@
+{
+  "store": "amazon.com",
+  "productId": "B0CFICO42D",
+  "category": "garden",
+  "page": {
+    "title": "Greenworks Cordless Lawn Mower 2.0Ah Battery Kit",
+    "bullets": [
+      "40W motor",
+      "40V battery compatible",
+      "42mm cutting width",
+      "Ergonomic design",
+      "Lightweight construction"
+    ],
+    "rows": [
+      {
+        "key": "Brand",
+        "value": "Ryobi"
+      },
+      {
+        "key": "Power",
+        "value": "40 W"
+      },
+      {
+        "key": "Battery",
+        "value": "40 V"
+      },
+      {
+        "key": "Cutting Width",
+        "value": "42 mm"
+      },
+      {
+        "key": "Cordless",
+        "value": "Yes"
+      },
+      {
+        "key": "Weight",
+        "value": "4.3 kg"
+      },
+      {
+        "key": "Collection Bag",
+        "value": "Yes"
+      },
+      {
+        "key": "Mulching",
+        "value": "Yes"
+      },
+      {
+        "key": "Warranty",
+        "value": "2 years"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Power >= 40W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 40,
+      "unit": "W",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Power >= 240W",
+      "attribute": "power",
+      "type": "number",
+      "operator": ">=",
+      "value": 240,
+      "unit": "W",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Battery >= 40V",
+      "attribute": "battery_voltage",
+      "type": "number",
+      "operator": ">=",
+      "value": 40,
+      "unit": "V",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Cut >= 42mm",
+      "attribute": "cutting_width",
+      "type": "number",
+      "operator": ">=",
+      "value": 42,
+      "unit": "mm",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Cut >= 52mm",
+      "attribute": "cutting_width",
+      "type": "number",
+      "operator": ">=",
+      "value": 52,
+      "unit": "mm",
+      "importance": "nice",
+      "expected": "no"
+    },
+    {
+      "label": "Cordless",
+      "attribute": "cordless",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    }
+  ],
+  "expectedMismatch": false
+}
