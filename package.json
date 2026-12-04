@@ -1,0 +1,33 @@
+{
+  "name": "shopsift",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "typecheck": "corepack pnpm --filter @shopsift/extension typecheck && corepack pnpm --filter @shopsift/backend typecheck && corepack pnpm --filter @shopsift/eval typecheck",
+    "lint": "eslint extension backend eval --max-warnings=0 && prettier --check \"{extension,backend,eval}/**/*.{ts,tsx,json,md}\" \"{extension,backend,eval}/**/*.js\" package.json pnpm-workspace.yaml tsconfig.base.json .prettierrc.json eslint.config.js .github/workflows/ci.yml",
+    "test": "corepack pnpm --filter @shopsift/extension test && corepack pnpm --filter @shopsift/eval test",
+    "test:functions": "supabase --workdir backend start && supabase --workdir backend test db",
+    "build": "corepack pnpm --filter @shopsift/extension build",
+    "build:prod": "corepack pnpm --filter @shopsift/extension build --mode production",
+    "e2e": "corepack pnpm --filter @shopsift/extension build:e2e && corepack pnpm --filter @shopsift/extension test:e2e",
+    "dev": "corepack pnpm --filter @shopsift/extension dev",
+    "eval": "corepack pnpm --filter @shopsift/eval eval",
+    "eval:prod": "set -a && . ./.env && set +a && LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai LLM_API_STYLE=openai MODEL=${PROD_MODEL:-gemini-3.8-flash} pnpm --filter @shopsift/eval exec tsx src/cli.ts --model ${PROD_MODEL:-gemini-3.8-flash} --output report.production.md",
+    "bench:local": "corepack pnpm --filter @shopsift/eval bench",
+    "check:bundle": "corepack pnpm --filter @shopsift/extension build --mode production && if grep -rnE 'service_role|https?://(localhost|127\\.0\\.0\\.1|host\\.docker\\.internal|10\\.[0-9.]+|192\\.168\\.[0-9.]+|172\\.(1[6-9]|2[0-9]|3[01])\\.[0-9.]+)' extension/.output/chrome-mv3; then echo 'Forbidden secret or local URL found in production bundle' >&2; exit 1; else result=$?; test $result -eq 1; fi"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.23.0",
+    "esbuild": "^0.25.12",
+    "eslint": "^9.23.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.0",
+    "supabase": "^2.22.0",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.28.0"
+  }
+}

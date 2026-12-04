@@ -34,6 +34,10 @@ export interface EvalConfig {
   disableThinking?: boolean;
   /** Number of independent matching passes (default: 1) */
   passes?: number;
+  /** Report output path; defaults to eval/report.md */
+  reportPath?: string;
+  /** Confidence threshold used to evaluate mismatch flags */
+  mismatchConfidenceMin?: number;
 }
 
 export interface CriterionResult {
@@ -56,6 +60,102 @@ export interface EvalResult {
   title: string;
   store: string;
   criteria: CriterionResult[];
+}
+
+export interface EvalMetrics {
+  totalProducts: number;
+  correctCount: number;
+  incorrectCount: number;
+  skippedCount: number;
+  checkedCount: number;
+  accuracy: number;
+  noPrecision: number;
+  noPredictedCount: number;
+  expectedYesCount: number;
+  falseFlagRate: number;
+}
+
+const MISMATCH_THRESHOLDS = [0.7, 0.8, 0.85, 0.9, 0.95] as const;
+
+export function calculateEvalMetrics(
+  results: EvalResult[],
+  mismatchThreshold = 0.85,
+): EvalMetrics {
+  if (
+    !Number.isFinite(mismatchThreshold) ||
+    mismatchThreshold < 0 ||
+    mismatchThreshold > 1
+  ) {
+    throw new Error('Mismatch confidence threshold must be between 0 and 1.');
+  }
+
+  const criteria = results.flatMap((result) => result.criteria);
+  const correctCount = criteria.filter(
+    (item) => item.status === 'correct',
+  ).length;
+  const incorrectCount = criteria.filter(
+    (item) => item.status === 'incorrect',
+  ).length;
+  const skippedCount = criteria.filter(
+    (item) => item.status === 'skipped',
+  ).length;
+  const checkedCount = correctCount + incorrectCount;
+  const accuracy = checkedCount > 0 ? correctCount / checkedCount : 0;
+  const noPredicted = criteria.filter((item) => item.actual === 'no');
+  const noPrecision =
+    noPredicted.length > 0
+      ? noPredicted.filter((item) => item.expected === 'no').length /
+        noPredicted.length
+      : 0;
+  const expectedYes = criteria.filter((item) => item.expected === 'yes');
+  const falseFlags = expectedYes.filter(
+    (item) => item.actual === 'no' && item.confidence >= mismatchThreshold,
+  ).length;
+  const falseFlagRate =
+    expectedYes.length > 0 ? falseFlags / expectedYes.length : 0;
+
+  return {
+    totalProducts: results.length,
+    correctCount,
+    incorrectCount,
+    skippedCount,
+    checkedCount,
+    accuracy,
+    noPrecision,
+    noPredictedCount: noPredicted.length,
+    expectedYesCount: expectedYes.length,
+    falseFlagRate,
+  };
+}
+
+export function passesM5Gate(
+  labelCount: number,
+  results: EvalResult[],
+  mismatchThreshold = 0.85,
+): boolean {
+  const categories = new Map<string, EvalResult[]>();
+  for (const result of results) {
+    const categoryResults = categories.get(result.category) ?? [];
+    categoryResults.push(result);
+    categories.set(result.category, categoryResults);
+  }
+
+  return (
+    labelCount >= 300 &&
+    results.length === labelCount &&
+    categories.size >= 6 &&
+    categories.size <= 8 &&
+    Array.from(categories.values()).every((categoryResults) => {
+      const metrics = calculateEvalMetrics(categoryResults, mismatchThreshold);
+      return (
+        metrics.accuracy >= 0.85 &&
+        metrics.noPrecision >= 0.9 &&
+        metrics.noPredictedCount > 0 &&
+        metrics.expectedYesCount > 0 &&
+        metrics.falseFlagRate < 0.05
+      );
+    })
+  );
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -336,10 +436,16 @@ export async function evaluateLabels(
 
   // 5. Write report
   console.log(`   → Writing report…`);
-  const reportPath = resolve(join(__dirname, '..', 'report.md'));
+  const reportPath = resolve(
+    config.reportPath ?? join(__dirname, '..', 'report.md'),
+  );
   const reportDir = path.dirname(reportPath);
   if (!fs.existsSync(reportDir)) fs.mkdirSync(reportDir, { recursive: true });
-  fs.writeFileSync(reportPath, writeReport(results), 'utf-8');
+  fs.writeFileSync(
+    reportPath,
+    writeReport(results, config.mismatchConfidenceMin),
+    'utf-8',
+  );
   const checked = results.flatMap((r) =>
     r.criteria.filter(
       (c) => c.status === 'correct' || c.status === 'incorrect',
@@ -353,31 +459,13 @@ export async function evaluateLabels(
 
 // ── Report ───────────────────────────────────────────────────────────────────
 
-export function writeReport(results: EvalResult[]): string {
+export function writeReport(
+  results: EvalResult[],
+  mismatchThreshold = 0.85,
+): string {
   const allCriteria = results.flatMap((r) => r.criteria);
   const totalCriteria = allCriteria.length;
-  const correctCount = allCriteria.filter((c) => c.status === 'correct').length;
-  const incorrectCount = allCriteria.filter(
-    (c) => c.status === 'incorrect',
-  ).length;
-  const skippedCount = allCriteria.filter((c) => c.status === 'skipped').length;
-
-  const checkedCount = correctCount + incorrectCount;
-  const accuracy = checkedCount > 0 ? correctCount / checkedCount : 0;
-
-  // "No" precision: of the criteria the model said "no" for, how many
-  // truly are "no" (true positives for the negative class).
-  const noPredicted = allCriteria.filter((c) => c.actual === 'no');
-  const noPrecision =
-    noPredicted.length > 0
-      ? noPredicted.filter((c) => c.expected === 'no').length /
-        noPredicted.length
-      : 0;
-
-  const yesExpected = allCriteria.filter((c) => c.expected === 'yes');
-  const falseNeg = yesExpected.filter((c) => c.actual === 'no').length;
-  const falseNegRate =
-    yesExpected.length > 0 ? falseNeg / yesExpected.length : 0;
+  const metrics = calculateEvalMetrics(results, mismatchThreshold);
 
   const lines: string[] = [
     '# ShopSift Eval Report',
@@ -385,65 +473,116 @@ export function writeReport(results: EvalResult[]): string {
     '## Summary',
     '| Metric | Value | Threshold | Pass |',
     '| --- | --- | --- | :---: |',
-    `| Matches evaluated | ${results.length} | ≥100 | ${
-      results.length >= 100 ? '✅' : '❌'
+    `| Matches evaluated | ${metrics.totalProducts} | ≥300 | ${
+      metrics.totalProducts >= 300 ? '✅' : '❌'
     } |`,
-    `| Match accuracy | ${Math.round(accuracy * 100)}% | ≥85% | ${
-      accuracy >= 0.85 ? '✅' : '❌'
+    `| Match accuracy | ${Math.round(metrics.accuracy * 100)}% | ≥85% | ${
+      metrics.accuracy >= 0.85 ? '✅' : '❌'
     } |`,
-    `| "No" precision | ${Math.round(noPrecision * 100)}% | ≥90% | ${
-      noPrecision >= 0.9 ? '✅' : '❌'
+    `| "No" precision | ${Math.round(metrics.noPrecision * 100)}% | ≥90% | ${
+      metrics.noPrecision >= 0.9 ? '✅' : '❌'
     } |`,
-    `| False-flag rate | ${Math.round(falseNegRate * 100)}% | <5% | ${
-      falseNegRate < 0.05 ? '✅' : '❌'
+    `| False-flag rate @ ${mismatchThreshold.toFixed(2)} | ${Math.round(metrics.falseFlagRate * 100)}% | <5% | ${
+      metrics.falseFlagRate < 0.05 ? '✅' : '❌'
+    } |`,
+    `| M5 category gate | ${
+      passesM5Gate(results.length, results, mismatchThreshold) ? 'Pass' : 'Fail'
+    } | 6–8 categories meet all thresholds | ${
+      passesM5Gate(results.length, results, mismatchThreshold) ? '✅' : '❌'
     } |`,
     '',
     '## Criteria Breakdown',
     '| Status | Count |',
     '| --- | ---: |',
-    `| Correct | ${correctCount} |`,
-    `| Incorrect | ${incorrectCount} |`,
-    `| Skipped | ${skippedCount} |`,
+    `| Correct | ${metrics.correctCount} |`,
+    `| Incorrect | ${metrics.incorrectCount} |`,
+    `| Skipped | ${metrics.skippedCount} |`,
     `| **Total** | **${totalCriteria}** |`,
     '',
   ];
 
   // Per-category stats
-  const categories = new Map<
-    string,
-    { total: number; correct: number; skipped: number }
-  >();
+  const categories = new Map<string, EvalResult[]>();
   for (const r of results) {
-    const cat = categories.get(r.category) ?? {
-      total: 0,
-      correct: 0,
-      skipped: 0,
-    };
-    for (const c of r.criteria) {
-      cat.total++;
-      if (c.status === 'correct') cat.correct++;
-      if (c.status === 'skipped') cat.skipped++;
-    }
-    categories.set(r.category, cat);
+    const categoryResults = categories.get(r.category) ?? [];
+    categoryResults.push(r);
+    categories.set(r.category, categoryResults);
   }
 
-  const catLines = Array.from(categories.entries())
-    .map(([category, stats]) => {
-      const rate =
-        stats.total > 0
-          ? Math.round((stats.correct / stats.total) * 10000) / 100
-          : 0;
-      return `| ${category} | ${
-        stats.total - stats.skipped
-      } checked | ${stats.correct}/${stats.total} | ${rate}% |`;
+  const categoryMetrics = Array.from(categories.entries()).map(
+    ([category, categoryResults]) => ({
+      category,
+      results: categoryResults,
+      criteria: categoryResults.flatMap((r) => r.criteria),
+      metrics: calculateEvalMetrics(categoryResults, mismatchThreshold),
+    }),
+  );
+  const catLines = categoryMetrics
+    .map(({ category, metrics: categorySummary }) => {
+      return `| ${category} | ${categorySummary.checkedCount} | ${
+        categorySummary.correctCount
+      }/${categorySummary.checkedCount} | ${Math.round(
+        categorySummary.accuracy * 100,
+      )}% | ${Math.round(categorySummary.noPrecision * 100)}% | ${Math.round(
+        categorySummary.falseFlagRate * 100,
+      )}% | ${
+        categorySummary.accuracy >= 0.85 &&
+        categorySummary.noPrecision >= 0.9 &&
+        categorySummary.noPredictedCount > 0 &&
+        categorySummary.expectedYesCount > 0 &&
+        categorySummary.falseFlagRate < 0.05
+          ? 'pass'
+          : 'fail'
+      } | ${
+        categorySummary.expectedYesCount > 0 &&
+        categorySummary.falseFlagRate < 0.05
+          ? 'enabled'
+          : 'disabled'
+      } |`;
     })
     .join('\n');
 
   lines.push(
     '## Category Breakdown',
-    '| Category | Checked | Correct | Rate |',
-    '| --- | --- | --- | --- |',
+    `| Category | Checked | Correct | Match accuracy | "No" precision | False-flag @ ${mismatchThreshold.toFixed(2)} | M5 gate | Mismatch flags |`,
+    '| --- | ---: | ---: | ---: | ---: | ---: | :---: | :---: |',
     catLines,
+    '',
+  );
+
+  const mismatchRows = [
+    ['All categories', allCriteria] as const,
+    ...categoryMetrics.map(
+      ({ category, criteria }) => [category, criteria] as const,
+    ),
+  ].flatMap(([category, criteria]) =>
+    MISMATCH_THRESHOLDS.map((threshold) => {
+      const flagged = criteria.filter(
+        (item) => item.actual === 'no' && item.confidence >= threshold,
+      );
+      const trueFlags = flagged.filter((item) => item.expected === 'no').length;
+      const falseFlags = flagged.filter(
+        (item) => item.expected === 'yes',
+      ).length;
+      const expectedYesCount = criteria.filter(
+        (item) => item.expected === 'yes',
+      ).length;
+      const precision = flagged.length > 0 ? trueFlags / flagged.length : 0;
+      const falseFlagRate =
+        expectedYesCount > 0 ? falseFlags / expectedYesCount : 0;
+      const qualifies = expectedYesCount > 0 && falseFlagRate < 0.05;
+      return `| ${category} | ${threshold.toFixed(2)} | ${
+        flagged.length
+      } | ${Math.round(precision * 100)}% | ${Math.round(
+        falseFlagRate * 100,
+      )}% | ${qualifies ? 'yes' : 'no'} |`;
+    }),
+  );
+  lines.push(
+    '## Mismatch Thresholds',
+    '| Category | Confidence threshold | Flags | Mismatch precision | False-flag rate | Qualifies (<5%) |',
+    '| --- | ---: | ---: | ---: | ---: | :---: |',
+    ...mismatchRows,
     '',
   );
 
@@ -469,16 +608,17 @@ export function writeReport(results: EvalResult[]): string {
   lines.push('');
 
   lines.push('## Recommendations');
-  const lowAccuracyCats = Array.from(categories.entries()).filter(
-    ([, stats]) => stats.total > 0 && stats.correct / stats.total < 0.85,
+  const lowAccuracyCats = categoryMetrics.filter(
+    ({ metrics: categorySummary }) =>
+      categorySummary.checkedCount > 0 && categorySummary.accuracy < 0.85,
   );
-  for (const [cat] of lowAccuracyCats) {
+  for (const { category } of lowAccuracyCats) {
     lines.push(
-      `- Review criteria matching for **${cat}** (below 85% accuracy)`,
+      `- Review criteria matching for **${category}** (below 85% accuracy)`,
     );
   }
   lines.push(
-    `- Review ${incorrectCount} incorrect criterion matches for patterns to add to prompt`,
+    `- Review ${metrics.incorrectCount} incorrect criterion matches for patterns to add to prompt`,
     '',
   );
 

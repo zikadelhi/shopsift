@@ -1,0 +1,7 @@
+packages:
+  - extension
+  - backend
+  - eval
+allowBuilds:
+  esbuild: true
+  spawn-sync: true

@@ -1,0 +1,60 @@
+{
+  "store": "amazon.de",
+  "productId": "PAND0001",
+  "category": "cookware",
+  "page": {
+    "title": "Alltag 24 cm Antihaft-Pfanne eins",
+    "bullets": [
+      "24 cm Kochfläche",
+      "Geeignet für Gas- und Elektroherde",
+      "Handwäsche empfohlen"
+    ],
+    "rows": [
+      { "key": "Material", "value": "Aluminium" },
+      { "key": "Durchmesser", "value": "24 Zentimeter" },
+      { "key": "Induktionsgeeignet", "value": "Nein" },
+      { "key": "Ofenfeste Temperatur", "value": "175 °C" },
+      { "key": "Beschichtung", "value": "Keramik Antihaft" }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Durchmesser >= 20 cm",
+      "attribute": "diameter",
+      "type": "number",
+      "operator": ">=",
+      "value": 20,
+      "unit": "cm",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Induktionsgeeignet",
+      "attribute": "induction_compatible",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "no"
+    },
+    {
+      "label": "Material = Aluminium",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": ["aluminium"],
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Spülmaschinenfest",
+      "attribute": "dishwasher_safe",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "no"
+    }
+  ],
+  "expectedMismatch": false
+}

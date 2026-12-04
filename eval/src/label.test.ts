@@ -11,6 +11,40 @@ import {
 describe('Schema validation', () => {
   it('parses a complete label file', () => {
     const label = parseLabel({
+      store: 'amazon.de',
+      productId: 'B0TEST0002',
+      category: 'cookware',
+      page: {
+        title: 'Tefal Jamie Oliver Sagano Edelstahl Schnellkochtopf',
+        bullets: ['7,5L Fassungsvermögen', 'Edelstahl'],
+        rows: [
+          { key: 'Marke', value: 'Tefal' },
+          { key: 'Fassungsvermögen', value: '7,5 Liter' },
+        ],
+      },
+      criteria: [
+        {
+          label: 'Fassungsvermögen',
+          attribute: 'capacity',
+          type: 'number',
+          operator: '>=',
+          value: 7.5,
+          unit: 'L',
+          importance: 'must',
+          expected: 'yes',
+        },
+      ],
+      expectedMismatch: false,
+    });
+
+    expect(label.store).toBe('amazon.de');
+    expect(label.productId).toBe('B0TEST0002');
+    expect(label.category).toBe('cookware');
+    expect(label.criteria).toHaveLength(1);
+  });
+
+  it('parses a complete label file', () => {
+    const label = parseLabel({
       store: 'amazon.co.uk',
       productId: 'B0TEST0001',
       category: 'cookware',

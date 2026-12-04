@@ -5,6 +5,7 @@
   "module": "src/index.ts",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "eval": "tsx src/cli.ts",
     "eval:debug": "tsx src/cli.ts --passes 3",
     "bench": "tsx src/bench.ts"
