@@ -22,6 +22,7 @@ export default defineConfig({
   manifest: {
     name: 'ShopSift - AI shopping advisor for Amazon',
     description: 'Compare Amazon listings against your shopping criteria.',
+    key: 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjV8Fl1Dr8XvBWNluddlxvGMyYUI9++DfJtFldpvbWZZ0YzwyASLH/oaS2rDmbAva1MXa/IyHl7IYb02HGaCG7mmpnOteKIIz+GrcWWBV/DcPDNQFFCA9ohDyl/qwF74S+0+k3++P8xUoIkOuieFJZJvEdJGwTmXeuGm5WUX50rBkNKLdANBTuSc9iF4mcErZl3DW/ISL/+arhMlO0/+SyqvWtCiwSRy9SlsqVvFRjgpRRgABzp6TAwwPWF9uKpoLpE83OXu9s1dVGEGZ/Jb9bRDoeoE28zVn/KHQXbr9IDK6GmjpHIPxOJDpCS3CEONkS8S19mmKf/cODm1tJ6etHQIDAQAB',
     icons: {
       16: '/icons/shopsift-16.png',
       32: '/icons/shopsift-32.png',

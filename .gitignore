@@ -18,3 +18,4 @@ backend/.env.*
 eval/report.md
 eval/local-bench.md
 .DS_Store
+extension-key.pem
