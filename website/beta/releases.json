@@ -1,9 +1,14 @@
 {
   "latest": "0.1.0",
-  "versions": [
-    "0.1.0"
-  ],
-  "downloads": {
-    "0.1.0": "/beta/downloads/shopsift-0.1.0.zip"
-  }
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-11",
+      "notes": [
+        "Initial test release"
+      ],
+      "file": "/beta/downloads/shopsift-0.1.0.zip",
+      "size": 148777
+    }
+  ]
 }
