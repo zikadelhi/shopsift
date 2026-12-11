@@ -1,0 +1,35 @@
+{
+  "name": "@shopsift/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "build:e2e": "set -a && . ./.env.development.local && set +a && cross-env NODE_ENV=development wxt build",
+    "typecheck": "cross-env NODE_ENV=development wxt prepare && tsc --noEmit",
+    "test": "vitest run",
+    "test:chat-eval": "cross-env SHOPSIFT_CHAT_EVAL=1 vitest run src/core/chat-scenarios.test.ts",
+    "test:e2e": "node --test e2e/extension-smoke.test.js"
+  },
+  "dependencies": {
+    "@wxt-dev/module-react": "^1.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "wxt": "^0.20.6",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "autoprefixer": "^10.4.21",
+    "cross-env": "^10.1.0",
+    "happy-dom": "^17.4.4",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "vite": "^8.4.0",
+    "vitest": "^3.0.8"
+  }
+}

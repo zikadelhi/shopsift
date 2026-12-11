@@ -1,0 +1,98 @@
+{
+  "uk-tvs.html": {
+    "store": "www.amazon.co.uk",
+    "category": "TVs",
+    "sponsored": ["UKTV0001"],
+    "organic": ["UKTV0002"]
+  },
+  "uk-frying-pans.html": {
+    "store": "www.amazon.co.uk",
+    "category": "frying pans",
+    "sponsored": ["UKPAN0001"],
+    "organic": ["UKPAN0002"]
+  },
+  "uk-running-shoes.html": {
+    "store": "www.amazon.co.uk",
+    "category": "running shoes",
+    "sponsored": ["UKSHO0001"],
+    "organic": ["UKSHO0002"]
+  },
+  "uk-tshirts.html": {
+    "store": "www.amazon.co.uk",
+    "category": "T-shirts",
+    "sponsored": ["UKTSH0001"],
+    "organic": ["UKTSH0002"]
+  },
+  "uk-headphones.html": {
+    "store": "www.amazon.co.uk",
+    "category": "headphones",
+    "sponsored": ["UKHDP0001"],
+    "organic": ["UKHDP0002"]
+  },
+  "us-tvs.html": {
+    "store": "www.amazon.com",
+    "category": "TVs",
+    "sponsored": ["USTV0001"],
+    "organic": ["USTV0002"]
+  },
+  "us-frying-pans.html": {
+    "store": "www.amazon.com",
+    "category": "frying pans",
+    "sponsored": ["USPAN0001"],
+    "organic": ["USPAN0002"]
+  },
+  "us-running-shoes.html": {
+    "store": "www.amazon.com",
+    "category": "running shoes",
+    "sponsored": ["USSHO0001"],
+    "organic": ["USSHO0002"]
+  },
+  "us-tshirts.html": {
+    "store": "www.amazon.com",
+    "category": "T-shirts",
+    "sponsored": ["USTSH0001"],
+    "organic": ["USTSH0002"]
+  },
+  "us-headphones.html": {
+    "store": "www.amazon.com",
+    "category": "headphones",
+    "sponsored": ["USHDP0001"],
+    "organic": ["USHDP0002"]
+  },
+  "de-tvs.html": {
+    "store": "www.amazon.de",
+    "category": "TVs",
+    "sponsored": ["DETV0001"],
+    "organic": ["DETV0002"]
+  },
+  "de-frying-pans.html": {
+    "store": "www.amazon.de",
+    "category": "frying pans",
+    "sponsored": ["DEPAN0001"],
+    "organic": ["DEPAN0002"]
+  },
+  "de-running-shoes.html": {
+    "store": "www.amazon.de",
+    "category": "running shoes",
+    "sponsored": ["DESHO0001"],
+    "organic": ["DESHO0002"]
+  },
+  "de-tshirts.html": {
+    "store": "www.amazon.de",
+    "category": "T-shirts",
+    "sponsored": ["DETSH0001"],
+    "organic": ["DETSH0002"]
+  },
+  "de-headphones.html": {
+    "store": "www.amazon.de",
+    "category": "headphones",
+    "sponsored": ["DEHDP0001"],
+    "organic": ["DEHDP0002"]
+  },
+  "product-de-english.html": {
+    "store": "www.amazon.de",
+    "category": "frying pans",
+    "sponsored": [],
+    "organic": ["PAND0006", "PAND0007"]
+  }
+}

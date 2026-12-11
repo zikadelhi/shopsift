@@ -1,0 +1,329 @@
+.shopsift-dimmed {
+  filter: grayscale(1) !important;
+  opacity: 0.35 !important;
+}
+
+.shopsift-ad-removed {
+  display: none !important;
+}
+
+.shopsift-ad-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 4px !important;
+  padding: 2px 6px !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  background: #0f766e !important;
+  color: #fff !important;
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+[data-shopsift-callout='true'] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 8px 0 !important;
+  padding: 12px 16px !important;
+  border: 1px solid #99f6e4 !important;
+  border-radius: 8px !important;
+  background: #f0fdfa !important;
+  color: #0f172a !important;
+  font:
+    14px/1.4 system-ui,
+    sans-serif !important;
+}
+
+[data-shopsift-callout='true'] p {
+  flex: 1 !important;
+  margin: 0 !important;
+}
+
+[data-shopsift-callout='true'] button {
+  padding: 6px 10px !important;
+  border: 1px solid #0f766e !important;
+  border-radius: 6px !important;
+  background: #0f766e !important;
+  color: #fff !important;
+  font:
+    600 13px/1.2 system-ui,
+    sans-serif !important;
+  cursor: pointer !important;
+}
+
+[data-shopsift-callout='true'] button:last-child {
+  background: transparent !important;
+  color: #0f766e !important;
+}
+
+.shopsift-score-anchor {
+  position: relative !important;
+}
+
+[data-shopsift-product-annotation='true'] {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  margin: 4px 0 !important;
+  font:
+    600 11px/1.3 system-ui,
+    sans-serif !important;
+}
+
+.shopsift-fit-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 8px !important;
+  right: 8px !important;
+  min-width: 52px !important;
+  min-height: 32px !important;
+  padding: 4px 8px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 25%) !important;
+  color: #000 !important;
+  font:
+    700 14px/1.1 system-ui,
+    sans-serif !important;
+  white-space: nowrap !important;
+  pointer-events: auto !important;
+  cursor: help !important;
+}
+
+.shopsift-fit-badge::before {
+  content: '' !important;
+  display: none !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: -14px !important;
+  width: 14px !important;
+  border-radius: 5px 0 0 5px !important;
+  pointer-events: none !important;
+}
+
+.shopsift-fit-badge[data-score-band='low']::before {
+  display: block !important;
+  background: #ef4444 !important;
+}
+
+.shopsift-fit-badge[data-score-band='medium']::before {
+  display: block !important;
+  background: #ffd400 !important;
+}
+
+.shopsift-fit-badge[data-score-band='high']::before {
+  display: block !important;
+  background: #00a650 !important;
+}
+
+.shopsift-unverified-count {
+  color: #475569 !important;
+  font-weight: 500 !important;
+}
+
+.shopsift-mismatch {
+  outline: 2px solid #dc2626 !important;
+  outline-offset: 2px !important;
+}
+
+.shopsift-mismatch-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 2px 6px !important;
+  border: 1px solid #dc2626 !important;
+  border-radius: 9999px !important;
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  white-space: nowrap !important;
+}
+
+.shopsift-score-popover {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  width: 320px !important;
+  max-width: calc(100vw - 16px) !important;
+  max-height: min(420px, calc(100vh - 16px)) !important;
+  overflow-y: auto !important;
+  padding: 12px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 28px rgb(15 23 42 / 22%) !important;
+  color: #0f172a !important;
+  font:
+    12px/1.4 system-ui,
+    -apple-system,
+    sans-serif !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+
+.shopsift-score-popover[hidden] {
+  display: none !important;
+}
+
+.shopsift-popover-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.shopsift-popover-score {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 44px !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  flex-shrink: 0 !important;
+}
+
+.shopsift-popover-score[data-score-band='low'] {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+}
+
+.shopsift-popover-score[data-score-band='medium'] {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+}
+
+.shopsift-popover-score[data-score-band='high'] {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+}
+
+.shopsift-popover-title-group {
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+
+.shopsift-popover-title {
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  color: #0f172a !important;
+}
+
+.shopsift-popover-subtitle {
+  font-size: 11px !important;
+  color: #475569 !important;
+}
+
+.shopsift-popover-notice {
+  margin-top: 8px !important;
+  padding: 6px 8px !important;
+  border-radius: 6px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #334155 !important;
+  font-size: 11px !important;
+}
+
+.shopsift-popover-notice-cap {
+  background: #fef2f2 !important;
+  border-color: #fecaca !important;
+  color: #991b1b !important;
+  font-weight: 600 !important;
+}
+
+.shopsift-popover-list {
+  list-style: none !important;
+  margin: 8px 0 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.shopsift-popover-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  padding: 6px 8px !important;
+  border-radius: 6px !important;
+  background: #f8fafc !important;
+}
+
+.shopsift-popover-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  flex-shrink: 0 !important;
+  margin-top: 1px !important;
+}
+
+.shopsift-popover-item[data-status='yes'] .shopsift-popover-icon {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+}
+
+.shopsift-popover-item[data-status='no'] .shopsift-popover-icon {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+}
+
+.shopsift-popover-item[data-status='unknown'] .shopsift-popover-icon {
+  background: #e2e8f0 !important;
+  color: #475569 !important;
+}
+
+.shopsift-popover-item-body {
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+
+.shopsift-popover-item-top {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+}
+
+.shopsift-popover-item-label {
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  word-break: break-word !important;
+}
+
+.shopsift-popover-item-meta {
+  font-size: 11px !important;
+  color: #475569 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.shopsift-popover-item-detail {
+  margin-top: 2px !important;
+  font-size: 11px !important;
+  color: #475569 !important;
+  word-break: break-word !important;
+}
+
+.shopsift-popover-footer {
+  margin-top: 8px !important;
+  padding-top: 6px !important;
+  border-top: 1px solid #e2e8f0 !important;
+  font-size: 10.5px !important;
+  color: #64748b !important;
+}
