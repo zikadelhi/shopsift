@@ -3,11 +3,11 @@
   "releases": [
     {
       "version": "0.1.0",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "notes": [
         "Initial test release"
       ],
-      "file": "/beta/downloads/shopsift-0.1.0.zip",
+      "file": "downloads/shopsift-0.1.0.zip",
       "size": 148777
     }
   ]
