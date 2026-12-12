@@ -107,7 +107,7 @@ function updateReleasesJson(version, zipPath) {
         version,
         date: today,
         notes,
-        file: `/beta/downloads/shopsift-${version}.zip`,
+        file: `downloads/shopsift-${version}.zip`,
         size: parseInt(stats, 10)
       }
     ]
@@ -182,7 +182,7 @@ async function main() {
           version,
           date: today,
           notes,
-          file: `/beta/downloads/shopsift-${version}.zip`,
+          file: `downloads/shopsift-${version}.zip`,
           size: 148433 // approximate
         }
       ]

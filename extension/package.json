@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "wxt",
-    "build": "wxt build",
+    "build": "cross-env NODE_ENV=production wxt build",
     "build:e2e": "set -a && . ./.env.development.local && set +a && cross-env NODE_ENV=development wxt build",
     "typecheck": "cross-env NODE_ENV=development wxt prepare && tsc --noEmit",
     "test": "vitest run",
