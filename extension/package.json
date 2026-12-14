@@ -1,11 +1,11 @@
 {
   "name": "@shopsift/extension",
-  "version": "0.1.0",
+  "version": "0.1.5",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "wxt",
-    "build": "cross-env NODE_ENV=production wxt build",
+    "build": "wxt build",
     "build:e2e": "set -a && . ./.env.development.local && set +a && cross-env NODE_ENV=development wxt build",
     "typecheck": "cross-env NODE_ENV=development wxt prepare && tsc --noEmit",
     "test": "vitest run",

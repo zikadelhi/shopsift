@@ -16,7 +16,7 @@ const criteriaSchema = z.object({
 });
 
 const labelSchema = z.object({
-  store: z.enum(['amazon.co.uk', 'amazon.com']).default('amazon.co.uk'),
+  store: z.enum(['amazon.co.uk', 'amazon.com', 'amazon.de']).default('amazon.co.uk'),
   productId: z.string(),
   category: z.string(),
   page: z.object({
@@ -49,7 +49,7 @@ export interface Criterion {
 }
 
 export interface LabelFile {
-  store: 'amazon.co.uk' | 'amazon.com';
+  store: 'amazon.co.uk' | 'amazon.com' | 'amazon.de';
   productId: string;
   category: string;
   page: {

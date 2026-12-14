@@ -1,0 +1,40 @@
+# Caddyfile — production for shopsift.bedem.ch
+#
+# Install: https://caddyserver.com/docs/install#debian-ubuntu
+# Place at: /etc/caddy/Caddyfile
+# Test:     sudo caddy validate --config /etc/caddy/Caddyfile
+# Restart:  sudo systemctl restart caddy
+#
+# Architecture:
+#   shopsift.bedem.ch  →  backoffice SPA (static files, this server)
+#   Extension          →  Supabase cloud directly (no proxy needed)
+#   Supabase Cloud     →  Postgres + Edge Functions + Auth (EU region)
+
+shopsift.bedem.ch {
+	# ─── Security headers ─────────────────────────────────────────────────────
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		# Prevent extension-like headers from leaking
+		X-XSS-Protection "0"
+	}
+
+	# ─── Backoffice Portal (static SPA) ───────────────────────────────────────
+	root * /var/www/shopsift/backoffice/dist
+	file_server
+	encode gzip zstd
+
+	# Vite SPA fallback — serve index.html for client-side routes
+	try_files {uri} {uri}/ /index.html
+
+	# Cache static assets aggressively (Vite hashes filenames)
+	@assets path *.js *.css *.png *.jpg *.svg *.woff2 *.ico *.webp *.json
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# HTML — no aggressive cache so new deploys are picked up immediately
+	header *.html Cache-Control "no-cache, no-store, must-revalidate"
+}

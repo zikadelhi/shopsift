@@ -1,0 +1,60 @@
+{
+  "store": "amazon.de",
+  "productId": "PAND0002",
+  "category": "cookware",
+  "page": {
+    "title": "Alltag 26 cm Edelstahl-Pfanne zwei",
+    "bullets": [
+      "26 cm Kochfläche",
+      "Für alle Herdarten geeignet",
+      "Nietetierter Stahlgriff"
+    ],
+    "rows": [
+      { "key": "Material", "value": "Edelstahl" },
+      { "key": "Durchmesser", "value": "26 Zentimeter" },
+      { "key": "Induktionsgeeignet", "value": "Ja" },
+      { "key": "Ofenfeste Temperatur", "value": "220 °C" },
+      { "key": "Beschichtung", "value": "Unbeschichtet" }
+    ]
+  },
+  "criteria": [
+    {
+      "label": "Durchmesser >= 25 cm",
+      "attribute": "diameter",
+      "type": "number",
+      "operator": ">=",
+      "value": 25,
+      "unit": "cm",
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Induktionsgeeignet",
+      "attribute": "induction_compatible",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Material = Edelstahl",
+      "attribute": "material",
+      "type": "text",
+      "operator": "in",
+      "value": ["edelstahl", "stainless steel"],
+      "importance": "must",
+      "expected": "yes"
+    },
+    {
+      "label": "Spülmaschinenfest",
+      "attribute": "dishwasher_safe",
+      "type": "boolean",
+      "operator": "=",
+      "value": true,
+      "importance": "nice",
+      "expected": "unknown"
+    }
+  ],
+  "expectedMismatch": false
+}

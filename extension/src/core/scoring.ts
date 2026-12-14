@@ -218,12 +218,13 @@ export function buildScoreBreakdown(
   if (
     context.specsAvailable &&
     !context.matchUnavailable &&
-    knownWeight > 0 &&
     totalWeight > 0
   ) {
-    value = Math.round(1 + 9 * (metWeight / totalWeight));
-    if (cappedByMust) value = Math.min(value, 3);
-    if (mustHaveUnverified) value = Math.min(value, MUST_UNVERIFIED_SCORE_CAP);
+    if (knownWeight > 0) {
+      value = Math.round(1 + 9 * (metWeight / totalWeight));
+      if (cappedByMust) value = Math.min(value, 3);
+      if (mustHaveUnverified) value = Math.min(value, MUST_UNVERIFIED_SCORE_CAP);
+    }
   }
 
   return {

@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-import fs from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 import { loadCategoryLabels, countByCategory, totalLabels } from './label';
-import { evaluateLabels, writeReport } from './runner';
+import { calculateEvalMetrics, evaluateLabels, passesM5Gate } from './runner';
 
 type CliArgs = Record<string, string> & {
   passes?: number;
@@ -58,6 +57,8 @@ async function main(processArgs: string[]): Promise<void> {
   }
 
   const passes = Number(args.passes) || 1;
+  const mismatchThreshold = Number(process.env.MISMATCH_CONFIDENCE_MIN ?? 0.85);
+  calculateEvalMetrics([], mismatchThreshold);
   const model = args.model ?? process.env.MODEL ?? 'gpt-4o-mini';
   const baseUrl =
     args.baseUrl ?? process.env.LLM_BASE_URL ?? 'https://api.openai.com';
@@ -75,65 +76,41 @@ async function main(processArgs: string[]): Promise<void> {
 
   // Run evaluation pipeline
   console.log('\n⏳ Running eval pipeline...');
+  const outputDir = resolve(join(__dirname, '..'));
+  const reportPath = args.output
+    ? resolve(args.output)
+    : join(outputDir, 'report.md');
   const results = await evaluateLabels(bundles, {
     baseUrl,
     apiStyle,
     model,
     apiKey,
     passes,
+    reportPath,
+    mismatchConfidenceMin: mismatchThreshold,
   });
 
-  // Report: evaluateLabels already wrote eval/report.md — the canonical
-  // single write. When the user passes --output, additionally write a
-  // second copy to that path.
-  const outputDir = resolve(join(__dirname, '..'));
-  if (args.output) {
-    fs.writeFileSync(args.output, writeReport(results), 'utf-8');
-    console.log(`\n📄 Report also saved to ${args.output}`);
-  } else {
-    console.log(`\n📄 Report saved to ${join(outputDir, 'report.md')}`);
-  }
+  console.log(`\n📄 Report saved to ${reportPath}`);
 
   // Calculate summary
-  const allCriteria = results.flatMap((r) => r.criteria);
-  const correctCount = allCriteria.filter((c) => c.status === 'correct').length;
-  const incorrectCount = allCriteria.filter(
-    (c) => c.status === 'incorrect',
-  ).length;
-  const checkedCount = correctCount + incorrectCount;
-  const accuracy = checkedCount > 0 ? correctCount / checkedCount : 0;
-
-  const yesExpected = allCriteria.filter((c) => c.expected === 'yes');
-  const falseNegRate =
-    yesExpected.length > 0
-      ? yesExpected.filter((c) => c.actual === 'no').length / yesExpected.length
-      : 0;
-
-  // "No" precision: of the criteria the model said "no" for, how many
-  // truly are "no" (TP / predicted-no; NOT a recall over expected-no).
-  const noPredicted = allCriteria.filter((c) => c.actual === 'no');
-  const noPrecision =
-    noPredicted.length > 0
-      ? noPredicted.filter((c) => c.expected === 'no').length /
-        noPredicted.length
-      : 0;
+  const metrics = calculateEvalMetrics(results, mismatchThreshold);
 
   console.log('\n🏁 Metrics:');
   console.log(
-    `   Match accuracy: ${Math.round(accuracy * 100)}% (${correctCount}/${checkedCount})`,
+    `   Match accuracy: ${Math.round(metrics.accuracy * 100)}% (${metrics.correctCount}/${metrics.checkedCount})`,
+  );
+  console.log(`   "No" precision:   ${Math.round(metrics.noPrecision * 100)}%`);
+  console.log(
+    `   False-flag rate @ ${mismatchThreshold.toFixed(2)}: ${Math.round(metrics.falseFlagRate * 100)}%`,
   );
   console.log(
-    `   "No" precision:   ${Math.round(noPrecision * 100)}% (${noPredicted.length} predicted no)`,
-  );
-  console.log(`   False-flag rate:  ${Math.round(falseNegRate * 100)}%`);
-  console.log(
-    `   Thresholds: accuracy ≥85%, no-precision ≥90%, false-flag <5%`,
+    `   Thresholds: ≥300 labels, accuracy ≥85%, no-precision ≥90%, false-flag <5%`,
   );
 
-  if (accuracy >= 0.85) {
+  if (passesM5Gate(total, results, mismatchThreshold)) {
     console.log('✅ M5 GATE PASSES');
   } else {
-    console.log('❌ M5 GATE FAILED');
+    console.log(`❌ M5 GATE FAILED (${total}/300 labels evaluated)`);
   }
 }
 

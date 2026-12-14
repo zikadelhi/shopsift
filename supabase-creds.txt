@@ -1,0 +1,14 @@
+# Supabase project credentials
+# Fill these in from https://supabase.com/dashboard/project/zikadelhi-s-project/settings/api
+
+# 1. Project URL — go to Settings → General (top of sidebar), copy "Project URL"
+# Example: https://zikadelhi.supabase.co
+SUPABASE_URL=
+
+# 2. Publishable key (anon) — go to Settings → API Keys, copy the "Publishable key" value
+# Example: sb_publishable_7pX3-GcCw...
+SUPABASE_ANON_KEY=
+
+# 3. Secret key (service_role) — go to Settings → API Keys, click the eye icon to reveal, then copy
+# Example: sb_secret_2QraJ...
+SUPABASE_SERVICE_ROLE_KEY=

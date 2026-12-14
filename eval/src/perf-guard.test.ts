@@ -19,10 +19,24 @@ import { labelToInput, type LabelFile, type Criterion } from './label';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-function benchmark(fn: () => void): { elapsed: number } {
+function benchmarkSync(fn: () => void): { elapsed: number } {
   const start = performance.now();
   fn();
   return { elapsed: performance.now() - start };
+}
+
+async function benchmarkAsync(
+  fn: () => Promise<unknown>,
+): Promise<{ elapsed: number }> {
+  await fn();
+  const samples: number[] = [];
+  for (let i = 0; i < 5; i++) {
+    const start = performance.now();
+    await fn();
+    samples.push(performance.now() - start);
+  }
+  samples.sort((a, b) => a - b);
+  return { elapsed: samples[Math.floor(samples.length / 2)] };
 }
 
 function createSampleLabel(count: number): LabelFile {
@@ -59,7 +73,7 @@ function createSampleLabel(count: number): LabelFile {
 
 describe('criterionHash performance', () => {
   it('computes hash in < 2 ms', async () => {
-    const { elapsed } = benchmark(async () => {
+    const { elapsed } = await benchmarkAsync(async () => {
       await criterionHash({
         attribute: 'capacity',
         operator: '>=',
@@ -70,7 +84,7 @@ describe('criterionHash performance', () => {
   });
 
   it('handles unit field in < 1 ms', async () => {
-    const { elapsed } = benchmark(async () => {
+    const { elapsed } = await benchmarkAsync(async () => {
       await criterionHash({
         attribute: 'weight',
         operator: '<=',
@@ -82,7 +96,7 @@ describe('criterionHash performance', () => {
   });
 
   it('handles array values in < 1 ms', async () => {
-    const { elapsed } = benchmark(async () => {
+    const { elapsed } = await benchmarkAsync(async () => {
       await criterionHash({
         attribute: 'color',
         operator: 'in',
@@ -93,7 +107,7 @@ describe('criterionHash performance', () => {
   });
 
   it('100 hashes complete in < 50 ms total', async () => {
-    const { elapsed } = benchmark(async () => {
+    const { elapsed } = await benchmarkAsync(async () => {
       await Promise.all(
         Array.from({ length: 100 }, (_, i) =>
           criterionHash({ attribute: `attr_${i}`, operator: '=', value: i }),
@@ -109,7 +123,7 @@ describe('criterionHash performance', () => {
 describe('labelToInput performance', () => {
   it('converts 1 criterion in < 1 ms', () => {
     const label = createSampleLabel(1);
-    const { elapsed } = benchmark(() => {
+    const { elapsed } = benchmarkSync(() => {
       labelToInput(label);
     });
     expect(elapsed).toBeLessThan(1);
@@ -117,7 +131,7 @@ describe('labelToInput performance', () => {
 
   it('converts 12 criteria in < 2 ms', () => {
     const label = createSampleLabel(12);
-    const { elapsed } = benchmark(() => {
+    const { elapsed } = benchmarkSync(() => {
       labelToInput(label);
     });
     expect(elapsed).toBeLessThan(2);
@@ -125,7 +139,7 @@ describe('labelToInput performance', () => {
 
   it('converts 60 criteria in < 5 ms', () => {
     const label = createSampleLabel(60);
-    const { elapsed } = benchmark(() => {
+    const { elapsed } = benchmarkSync(() => {
       labelToInput(label);
     });
     expect(elapsed).toBeLessThan(5);
@@ -137,7 +151,7 @@ describe('labelToInput performance', () => {
 describe('matching input construction', () => {
   it('builds input for 20 products with 12 criteria in < 10 ms', () => {
     const labels = Array.from({ length: 20 }, () => createSampleLabel(12));
-    const { elapsed } = benchmark(() => {
+    const { elapsed } = benchmarkSync(() => {
       labels.forEach((label) => labelToInput(label));
     });
     expect(elapsed).toBeLessThan(10);
@@ -171,7 +185,7 @@ describe('JSON serialisation overhead', () => {
         },
       })),
     }));
-    const { elapsed } = benchmark(() => {
+    const { elapsed } = benchmarkSync(() => {
       JSON.stringify({ products });
     });
     expect(elapsed).toBeLessThan(5);
@@ -188,7 +202,7 @@ describe('JSON serialisation overhead', () => {
       })),
     }));
     const json = JSON.stringify({ products });
-    const { elapsed } = benchmark(() => {
+    const { elapsed } = benchmarkSync(() => {
       JSON.parse(json);
     });
     expect(elapsed).toBeLessThan(5);
@@ -200,7 +214,7 @@ describe('JSON serialisation overhead', () => {
 describe('pipeline stub performance', () => {
   it('label → input → hash round-trip for 12 criteria in < 5 ms', async () => {
     const label = createSampleLabel(12);
-    const { elapsed } = benchmark(async () => {
+    const { elapsed } = await benchmarkAsync(async () => {
       const input = labelToInput(label);
       await Promise.all(
         input.criteria.map((c) =>
@@ -218,8 +232,8 @@ describe('pipeline stub performance', () => {
 
   it('100 label → input conversions in < 50 ms', async () => {
     const labels = Array.from({ length: 100 }, () => createSampleLabel(5));
-    const { elapsed } = benchmark(async () => {
-      await Promise.all(labels.map((l) => labelToInput(l)));
+    const { elapsed } = benchmarkSync(() => {
+      labels.forEach((label) => labelToInput(label));
     });
     expect(elapsed).toBeLessThan(50);
   });

@@ -3,9 +3,16 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { tmpdir } from 'node:os';
 import { randomUUID } from 'node:crypto';
-import { evaluateLabels, writeReport, CriterionResult } from './runner';
+import {
+  calculateEvalMetrics,
+  evaluateLabels,
+  passesM5Gate,
+  writeReport,
+  type CriterionResult,
+  type EvalResult,
+} from './runner';
 import { criterionHash } from './hash';
-import { CategoryBundle, LabelFile } from './label';
+import { CategoryBundle, LabelFile, parseLabel, loadLabel } from './label';
 import type { MatchProductInput } from '../../backend/supabase/functions/_shared/matching';
 
 // Mock the backend matching module completely
@@ -26,7 +33,7 @@ function createBundle(labels: CategoryBundle['labels']): CategoryBundle {
 function createLabel(
   opts: {
     productId?: string;
-    store?: 'amazon.co.uk' | 'amazon.com';
+    store?: 'amazon.co.uk' | 'amazon.com' | 'amazon.de';
     criteria?: Array<Partial<LabelFile['criteria'][number]>>;
   } = {},
 ): LabelFile {
@@ -73,6 +80,13 @@ const testConfig = {
   model: 'mock-model',
   passes: 1,
 };
+
+function configForTest(tmpRoot: string) {
+  return {
+    ...testConfig,
+    reportPath: path.join(tmpRoot, 'eval', 'report.md'),
+  };
+}
 
 // ── Error handling tests ──────────────────────────────────────────────────────
 
@@ -343,7 +357,7 @@ describe('voting and evidence isolation', () => {
       ];
     });
 
-    const results = await evaluateLabels(bundles, testConfig);
+    const results = await evaluateLabels(bundles, configForTest(tmpRoot));
 
     // Should have two results — one per bundle/label
     expect(results).toHaveLength(2);
@@ -414,7 +428,10 @@ describe('voting and evidence isolation', () => {
       ];
     });
 
-    const results = await evaluateLabels(bundles, { ...testConfig, passes: 2 });
+    const results = await evaluateLabels(bundles, {
+      ...configForTest(tmpRoot),
+      passes: 2,
+    });
 
     const cap = results[0].criteria.find((c) => c.criterionHash === hash);
     // 1 yes + 1 no => tie-break picks 'yes' (reduce init is 'yes')
@@ -490,7 +507,10 @@ describe('voting and evidence isolation', () => {
       ];
     });
 
-    const results = await evaluateLabels(bundles, { ...testConfig, passes: 2 });
+    const results = await evaluateLabels(bundles, {
+      ...configForTest(tmpRoot),
+      passes: 2,
+    });
 
     expect(results).toHaveLength(2);
     const ukResult = results.find((r) => r.store === 'amazon.co.uk');
@@ -572,7 +592,7 @@ describe('voting and evidence isolation', () => {
         },
       ]);
 
-    const results = await evaluateLabels(bundles, testConfig);
+    const results = await evaluateLabels(bundles, configForTest(tmpRoot));
 
     // Each label produces its own result entry (2 labels → 2 results),
     // both with same productId/store — isolation by bundle identity is verified.
@@ -678,7 +698,8 @@ describe('successful evaluation', () => {
       },
     ]);
 
-    const results = await evaluateLabels(bundles, testConfig);
+    const reportPath = path.join(tmpRoot, 'eval', 'report.md');
+    const results = await evaluateLabels(bundles, configForTest(tmpRoot));
 
     // Assert matcher was called
     expect(mockMatchProducts).toHaveBeenCalledTimes(1);
@@ -700,12 +721,54 @@ describe('successful evaluation', () => {
     expect(wts?.status).toBe('correct');
     expect(wts?.actual).toBe('no');
 
-    const reportPath = path.join(tmpRoot, 'eval', 'report.md');
     expect(fs.existsSync(reportPath)).toBe(true);
   });
 });
 
 // ── Report tests ────────────────────────────────────────────────────────────────
+
+function makeM5Results(
+  productCount: number,
+  falseFlagCategory?: string,
+): EvalResult[] {
+  const categories = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const categoryCounts = new Map(categories.map((category) => [category, 0]));
+  return Array.from({ length: productCount }, (_, index) => {
+    const category = categories[index % categories.length];
+    const categoryIndex = categoryCounts.get(category) ?? 0;
+    categoryCounts.set(category, categoryIndex + 1);
+    const falseFlag = category === falseFlagCategory && categoryIndex === 0;
+    const criteria: CriterionResult[] = [
+      {
+        criterionHash: `no-${index}`,
+        status: 'correct',
+        expected: 'no',
+        actual: 'no',
+        confidence: 0.95,
+        evidence: '',
+        passes: [],
+      },
+    ];
+    if (categoryIndex < 20) {
+      criteria.push({
+        criterionHash: `yes-${index}`,
+        status: falseFlag ? 'incorrect' : 'correct',
+        expected: 'yes',
+        actual: falseFlag ? 'no' : 'yes',
+        confidence: 0.95,
+        evidence: '',
+        passes: [],
+      });
+    }
+    return {
+      productId: `product-${index}`,
+      category,
+      title: `Product ${index}`,
+      store: 'amazon.co.uk',
+      criteria,
+    };
+  });
+}
 
 describe('writeReport', () => {
   it('generates markdown report with metrics', () => {
@@ -848,9 +911,61 @@ describe('writeReport', () => {
     expect(report).toContain('| Skipped | 1 |');
     expect(report).toContain('| **Total** | **4** |');
   });
+
+  it('reports confidence-threshold sweeps and disables flags for failing categories', () => {
+    const report = writeReport(makeM5Results(300, 'A'), 0.9);
+
+    expect(report).toContain('False-flag rate @ 0.90');
+    expect(report).toContain('## Mismatch Thresholds');
+    expect(report).toContain('| A | 0.90 | 51 | 98% | 5% | no |');
+    expect(report).toContain(
+      '| A | 70 | 69/70 | 99% | 98% | 5% | fail | disabled |',
+    );
+  });
+});
+
+describe('M5 gate', () => {
+  it('requires 300 evaluated listings and passing metrics in all six categories', () => {
+    expect(passesM5Gate(300, makeM5Results(300))).toBe(true);
+    expect(passesM5Gate(299, makeM5Results(299))).toBe(false);
+    expect(passesM5Gate(300, makeM5Results(300, 'A'))).toBe(false);
+  });
+
+  it('fails when the false-flag rate is exactly 5%', () => {
+    const results = makeM5Results(300, 'A');
+    const metrics = calculateEvalMetrics(
+      results.filter((result) => result.category === 'A'),
+    );
+
+    expect(metrics.falseFlagRate).toBe(0.05);
+    expect(passesM5Gate(300, results)).toBe(false);
+  });
+
+  it('does not pass categories without positive labels', () => {
+    const results = makeM5Results(300).map((result) => ({
+      ...result,
+      criteria: result.criteria.filter(
+        (criterion) => criterion.expected === 'no',
+      ),
+    }));
+
+    expect(passesM5Gate(300, results)).toBe(false);
+    expect(writeReport(results)).toContain(
+      '| A | 0.70 | 50 | 100% | 0% | no |',
+    );
+  });
 });
 
 // ── Hash determinism ────────────────────────────────────────────────────────────
+
+describe('parseLabel store parsing', () => {
+  it('parses amazon.de store from PAND prefix', async () => {
+    const labelPath = path.join(__dirname, '../labels/cookware/PAND0001.json');
+    const label = loadLabel(labelPath);
+    expect(label.store).toBe('amazon.de');
+    expect(label.store).not.toBe('amazon.com');
+  });
+});
 
 describe('criterionHash determinism', () => {
   it('produces the same hash for identical criterion fields', async () => {

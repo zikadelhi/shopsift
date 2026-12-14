@@ -1,0 +1,39 @@
+---
+description: ShopSift build rules — always read SPEC.md and follow it milestone by milestone
+alwaysApply: true
+---
+
+# ShopSift — rules for the AI agent
+
+## Source of truth
+- `SPEC.md` (repo root) defines WHAT to build and HOW to verify it. Read the relevant sections before every task.
+- `docs/PRODUCT_BRIEF.md` is business context only. If it disagrees with `SPEC.md`, `SPEC.md` wins.
+- Never change a contract in `SPEC.md` (types, messages, storage keys, DB schema, API routes, JSON schemas, hashing, scoring) on your own. If a change is needed, stop, explain why, and propose the exact diff.
+
+## How to work
+- Work on ONE milestone at a time (M0 → M8). Do not start the next milestone until every acceptance item and every gate command for the current one passes (see "Gate commands per milestone" in `SPEC.md`).
+- At the end of each milestone, report: commands run with their result, the acceptance checklist with pass/fail per item, and anything deferred (e.g. production latency checks).
+- Before writing code for a milestone, list the files you will create or change and wait for confirmation if the plan deviates from `SPEC.md`.
+- Small, atomic commits with clear messages. Ask before adding any dependency not listed in `SPEC.md`.
+
+## Autonomy and local tooling
+- Minimize requests for user permission, including terminal permission; proceed with available tools and batch operations where possible. Never bypass a required platform or security approval.
+- Do not ask the user to start, stop, or configure Docker manually. Diagnose and manage Docker through its supported CLI; if a platform limitation prevents progress, report the specific blocker and complete all other available work.
+
+## Hard rules (from SPEC.md, repeated because they matter most)
+- TypeScript strict everywhere; validate every external input and every model output with `zod`.
+- The AI never computes the score. Scores come only from `extension/src/core/scoring.ts`.
+- Amazon selectors live ONLY in `extension/src/adapters/amazon/`.
+- Fail soft: never break Amazon's page, never block clicks, never throw into the host page. Show "specs unverified" instead.
+- Respect fetch limits in `fetchQueue.ts` (max 2 in flight, ≥700 ms spacing, ≤20 product pages per search view, 10-minute CAPTCHA cooldown). Never fetch pages the user hasn't scrolled to.
+- No secrets and no local URLs (`localhost`, `127.0.0.1`, `host.docker.internal`, private IPs) in extension builds. API keys live only in Supabase secrets.
+- No events or analytics without `consent_research = true`; store chats only with `consent_chat = true`, after PII stripping.
+- Only the message types, storage keys and endpoints listed in `SPEC.md`. Do not invent new ones.
+- Hashes must match the test vectors in `SPEC.md` exactly (SHA-256, UTF-8, lowercase hex).
+
+## Models
+- Local development and evals use the local `qwen3.6:35b` model through local Supabase (`supabase start`). Strip `<think>…</think>` blocks before parsing JSON.
+- Latency targets and final confidence thresholds are measured only on the production model (see "Two-Model Policy" in `SPEC.md`). Mark latency items "deferred to production check" when working locally.
+
+## Out of scope for the MVP (do not build)
+Edge/Firefox/mobile, accounts/login/payments, order-page detection, second store, SEO pages, referral/share cards, price-impact widgets, on-device Gemini Nano, B2B dashboards.
