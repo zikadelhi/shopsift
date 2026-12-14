@@ -21,3 +21,16 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm test:functions
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy Supabase Edge Functions
+        uses: supabase/action@v1
+        with:
+          access_token: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          project_id: shopsift
+          workdir: ./backend/supabase
