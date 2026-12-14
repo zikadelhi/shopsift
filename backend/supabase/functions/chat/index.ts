@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'npm:zod';
 import {
   createChatHandler,
   type ChatDependencies,
@@ -88,15 +88,15 @@ const dependencies: ChatDependencies = {
 
   async saveTranscript(installId, chatId, productType, messages) {
     const query = new URLSearchParams({
-      id: `eq.${chatId}`,
-      install_id: `eq.${installId}`,
       select: 'id',
+      id: `eq.${chatId}`,
     });
     const rows = savedChatRowsSchema.parse(
       await supabaseRest(`/rest/v1/chats?${query}`, {
         method: 'PATCH',
         headers: { Prefer: 'return=representation' },
         body: JSON.stringify({
+          install_id: installId,
           product_type: productType,
           messages,
           updated_at: new Date().toISOString(),

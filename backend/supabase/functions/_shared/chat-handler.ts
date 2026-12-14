@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'npm:zod';
 import { chatRequestSchema, criterionSchema } from './schemas.ts';
 import { stripPersonalInfo } from './strip.ts';
 
@@ -127,7 +127,10 @@ export function createChatHandler(
       );
     } catch (error) {
       console.error('Chat request failed.', error);
-      return jsonResponse({ error: 'Chat unavailable' }, 503);
+      if (error instanceof Error) {
+        console.error('Error details:', error.message, error.stack);
+      }
+      return jsonResponse({ error: 'Chat unavailable', details: error instanceof Error ? error.message : String(error) }, 503);
     }
   };
 }

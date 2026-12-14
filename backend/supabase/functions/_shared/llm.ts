@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'npm:zod';
 
 export type LlmApiStyle = 'openai' | 'anthropic';
 

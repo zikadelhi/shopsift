@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { RawProductPage } from '../../../../extension/src/core/types.ts';
+import { z } from 'npm:zod';
+import type { RawProductPage } from './types.ts';
 import {
   extractFirstJsonObject,
   complete,

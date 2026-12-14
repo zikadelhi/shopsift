@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'npm:zod';
 
 const hashSchema = z.string().regex(/^[a-f0-9]{64}$/);
 const storeSchema = z.enum(['amazon.co.uk', 'amazon.com', 'amazon.de']);
@@ -231,7 +231,7 @@ export const chatRequestSchema = z
     chatId: z.string().uuid(),
     productType: z.string().trim().min(1).max(80).optional(),
     messages: z.array(chatMessageSchema).min(1).max(40),
-    criteria: z.array(criterionSchema).max(10),
+    criteria: z.array(criterionSchema).max(10).optional(),
   })
   .strict()
   .refine((request) => request.messages.at(-1)?.role === 'user', {

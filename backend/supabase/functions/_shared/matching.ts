@@ -1,9 +1,9 @@
-import { z } from 'zod';
+import { z } from 'npm:zod';
 import type {
   Criterion,
   CriterionMatch,
   ProductMatch,
-} from '../../../../extension/src/core/types.ts';
+} from './types.ts';
 import {
   complete,
   extractFirstJsonObject,

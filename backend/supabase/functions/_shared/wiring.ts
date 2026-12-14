@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'npm:zod';
 import { sha256Hex } from './hash.ts';
 
 export const corsHeaders = {

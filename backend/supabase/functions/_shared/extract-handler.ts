@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'npm:zod';
 import {
   extractRequestSchema,
   mismatchSchema,
@@ -107,14 +107,14 @@ export function createExtractHandler(
         );
       }
       if (!page) {
-        return jsonResponse({ cached: false });
+        return jsonResponse({ cached: false, specs: [], mismatches: [] });
       }
 
       const generated = await dependencies.extract(page);
       const output = extractionOutputSchema.safeParse(generated.output);
       if (!output.success) {
         console.warn(
-          'Extraction output failed schema validation; returning unverified.',
+          'Extraction output failed schema validation; returning empty.',
         );
       }
 
@@ -130,7 +130,11 @@ export function createExtractHandler(
         );
       }
 
-      return jsonResponse({ cached: false });
+      return jsonResponse({
+        cached: false,
+        specs: output.success ? output.data.specs : [],
+        mismatches: output.success ? output.data.mismatches : [],
+      });
     } catch (error) {
       console.error('Extraction request failed.', error);
       return jsonResponse({ error: 'Extraction unavailable' }, 503);

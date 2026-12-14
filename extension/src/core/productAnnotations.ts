@@ -1,8 +1,6 @@
 import type { Mismatch, Score, ScoreBreakdown } from './types';
 import { productHeading, productHeadingLink } from './productHeading';
 
-export const MISMATCH_CONFIDENCE_MIN = 0.85;
-
 export interface ProductAnnotationOptions {
   hasTickedCriteria: boolean;
   loading: boolean;
@@ -30,11 +28,7 @@ export function renderProductAnnotations(
   let root = tile.querySelector<HTMLElement>(
     '[data-shopsift-product-annotation]',
   );
-  const mismatches = options.mismatches.filter(
-    (mismatch) => mismatch.confidence >= MISMATCH_CONFIDENCE_MIN,
-  );
   const hasBadge = options.hasTickedCriteria;
-  const hasMismatch = mismatches.length > 0;
   const imageContainer = findProductImageContainer(tile);
 
   if (!hasBadge) {
@@ -54,14 +48,12 @@ export function renderProductAnnotations(
   const hasUnverifiedReason =
     hasBadge && !options.loading && Boolean(options.unverifiedReason);
   const needsRoot =
-    hasMismatch ||
     hasUnverified ||
     hasUnverifiedReason ||
     (hasBadge && !imageContainer);
 
   if (!needsRoot) {
     root?.remove();
-    tile.classList.remove('shopsift-mismatch');
     if (!hasBadge) return;
   } else {
     if (!root) {
@@ -79,7 +71,6 @@ export function renderProductAnnotations(
     }
 
     root.replaceChildren();
-    tile.classList.toggle('shopsift-mismatch', hasMismatch);
   }
 
   if (hasBadge) {
@@ -151,20 +142,6 @@ export function renderProductAnnotations(
     reason.className = 'shopsift-unverified-count';
     reason.textContent = options.unverifiedReason ?? '';
     root.append(reason);
-  }
-
-  if (hasMismatch) {
-    const mismatch = tile.ownerDocument.createElement('span');
-    mismatch.className = 'shopsift-mismatch-chip';
-    mismatch.textContent = '⚠ Title vs specs';
-    mismatch.title = mismatches
-      .map(
-        ({ claimQuote, specQuote }) =>
-          `Claim: “${claimQuote}”\nSpec: “${specQuote}”`,
-      )
-      .join('\n\n');
-    mismatch.setAttribute('aria-label', mismatch.title);
-    root.append(mismatch);
   }
 }
 

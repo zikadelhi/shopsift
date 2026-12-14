@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'npm:zod';
 import { corsHeaders, supabaseRest } from '../_shared/wiring.ts';
 
 const ADMIN_SECRET = Deno.env.get('BACKOFFICE_ADMIN_SECRET');

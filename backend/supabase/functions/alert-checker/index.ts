@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'npm:zod';
 import { corsHeaders, supabaseRest } from '../_shared/wiring.ts';
 
 function jsonResponse(body: unknown, status: number): Response {
