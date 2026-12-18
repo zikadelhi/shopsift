@@ -56,6 +56,12 @@ export interface Criterion {
   ticked: boolean;
 }
 
+export type HashableCriterion = Pick<
+  Criterion,
+  'attribute' | 'operator' | 'unit' | 'value'
+> &
+  Partial<Criterion>;
+
 export interface CriteriaSet {
   id: string;
   productType: string;

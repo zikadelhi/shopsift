@@ -16,7 +16,7 @@ const savedChatRowsSchema = z
   .array(z.object({ id: z.string().uuid() }))
   .length(1);
 
-async function sha256Hex(value) {
+async function sha256Hex(value: string) {
   const digest = await crypto.subtle.digest(
     'SHA-256',
     new TextEncoder().encode(value),
@@ -26,7 +26,7 @@ async function sha256Hex(value) {
   ).join('');
 }
 
-function constantTimeEqual(a, b) {
+function constantTimeEqual(a: string, b: string) {
   const left = new TextEncoder().encode(a);
   const right = new TextEncoder().encode(b);
   let diff = left.length ^ right.length;
@@ -36,25 +36,27 @@ function constantTimeEqual(a, b) {
   return diff === 0;
 }
 
-async function supabaseRest(path, init) {
+async function supabaseRest(path: string, init: RequestInit) {
   const supabaseUrl = Deno.env.get('SUPABASE_URL')?.replace(/\/+$/, '') || '';
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
   console.log(`supabaseRest: ${path}`);
-  
+
   const headers = {
     apikey: serviceRoleKey,
     Authorization: `Bearer ${serviceRoleKey}`,
     'Content-Type': 'application/json',
     ...(init.headers || {}),
   };
-  
+
   const response = await fetch(`${supabaseUrl}${path}`, {
     ...init,
     headers,
   });
-  
-  console.log(`supabaseRest response: ${response.status} ${response.statusText}`);
-  
+
+  console.log(
+    `supabaseRest response: ${response.status} ${response.statusText}`,
+  );
+
   if (!response.ok) {
     const body = await response.text();
     console.error(`supabaseRest error body: ${body}`);
@@ -65,55 +67,55 @@ async function supabaseRest(path, init) {
   return body ? JSON.parse(body) : null;
 }
 
-async function authenticateInstall(installId, installToken) {
+async function authenticateInstall(installId: string, installToken: string) {
   console.log(`authenticateInstall: installId=${installId}`);
-  
+
   if (!/^[a-f0-9]{64}$/.test(installToken)) {
     console.log('authenticateInstall: invalid token format');
     return null;
   }
-  
+
   const query = new URLSearchParams({
     install_id: `eq.${installId}`,
     select: 'token_hash',
     limit: '1',
   });
-  
+
   console.log(`authenticateInstall: querying installs...`);
   const rows = installRowsSchema.parse(
     await supabaseRest(`/rest/v1/installs?${query}`, { method: 'GET' }),
   );
-  
+
   console.log(`authenticateInstall: found ${rows.length} rows`);
   if (rows.length === 0) return null;
-  
+
   const submittedHash = await sha256Hex(installToken);
   const matches = constantTimeEqual(submittedHash, rows[0].token_hash);
   console.log(`authenticateInstall: hash match=${matches}`);
-  
+
   return matches ? installId : null;
 }
 
 Deno.serve(async (req: Request) => {
   try {
     const { installId, installToken, chatId } = await req.json();
-    
+
     console.log('=== Starting exact chat flow simulation ===');
     console.log(`installId: ${installId}`);
     console.log(`chatId: ${chatId}`);
     console.log(`installToken length: ${installToken?.length}`);
-    
+
     // Step 1: Authenticate
     console.log('\n--- Step 1: Authenticate ---');
     const authResult = await authenticateInstall(installId, installToken);
     console.log(`Auth result: ${authResult ? 'SUCCESS' : 'FAILED'}`);
-    
+
     if (!authResult) {
       return new Response(JSON.stringify({ step: 'auth', result: 'failed' }), {
         headers: { 'Content-Type': 'application/json' },
       });
     }
-    
+
     // Step 2: Consume quota
     console.log('\n--- Step 2: Consume quota ---');
     const quotaResult = quotaRowsSchema.parse(
@@ -127,7 +129,7 @@ Deno.serve(async (req: Request) => {
       }),
     );
     console.log(`Quota result: ${JSON.stringify(quotaResult)}`);
-    
+
     // Step 3: Save transcript
     console.log('\n--- Step 3: Save transcript ---');
     const query = new URLSearchParams({
@@ -141,27 +143,37 @@ Deno.serve(async (req: Request) => {
         body: JSON.stringify({
           install_id: installId,
           product_type: null,
-          messages: [{ role: 'user', content: 'test', at: new Date().toISOString() }],
+          messages: [
+            { role: 'user', content: 'test', at: new Date().toISOString() },
+          ],
           updated_at: new Date().toISOString(),
         }),
       }),
     );
     console.log(`Save result: ${JSON.stringify(saveResult)}`);
-    
-    return new Response(JSON.stringify({
-      steps: ['auth', 'quota', 'save'],
-      result: 'success'
-    }), {
-      headers: { 'Content-Type': 'application/json' },
-    });
+
+    return new Response(
+      JSON.stringify({
+        steps: ['auth', 'quota', 'save'],
+        result: 'success',
+      }),
+      {
+        headers: { 'Content-Type': 'application/json' },
+      },
+    );
   } catch (error) {
-    console.error('Error:', error.message, error.stack);
-    return new Response(JSON.stringify({
-      error: error.message,
-      stack: error.stack
-    }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    const message = error instanceof Error ? error.message : String(error);
+    const stack = error instanceof Error ? error.stack : undefined;
+    console.error('Error:', message, stack);
+    return new Response(
+      JSON.stringify({
+        error: message,
+        stack,
+      }),
+      {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      },
+    );
   }
 });

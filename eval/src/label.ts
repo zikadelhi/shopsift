@@ -16,7 +16,9 @@ const criteriaSchema = z.object({
 });
 
 const labelSchema = z.object({
-  store: z.enum(['amazon.co.uk', 'amazon.com', 'amazon.de']).default('amazon.co.uk'),
+  store: z
+    .enum(['amazon.co.uk', 'amazon.com', 'amazon.de'])
+    .default('amazon.co.uk'),
   productId: z.string(),
   category: z.string(),
   page: z.object({

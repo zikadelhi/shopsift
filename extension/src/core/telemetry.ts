@@ -92,7 +92,9 @@ async function loadBatch(): Promise<Omit<EventEnvelope, 'installId'>[]> {
   return [];
 }
 
-async function saveBatch(events: Omit<EventEnvelope, 'installId'>[]): Promise<void> {
+async function saveBatch(
+  events: Omit<EventEnvelope, 'installId'>[],
+): Promise<void> {
   try {
     await browser.storage.local.set({
       [TELEMETRY_BATCH_KEY]: events.slice(-MAX_BATCH_SIZE),
@@ -102,7 +104,9 @@ async function saveBatch(events: Omit<EventEnvelope, 'installId'>[]): Promise<vo
   }
 }
 
-async function sendBatch(events: Omit<EventEnvelope, 'installId'>[]): Promise<boolean> {
+async function sendBatch(
+  events: Omit<EventEnvelope, 'installId'>[],
+): Promise<boolean> {
   if (events.length === 0) return true;
   if (!currentInstallId) return false;
 
@@ -141,7 +145,9 @@ async function sendBatch(events: Omit<EventEnvelope, 'installId'>[]): Promise<bo
     } catch (error) {
       lastError = error;
       if (attempt < MAX_RETRIES - 1) {
-        await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS * (attempt + 1)));
+        await new Promise((resolve) =>
+          setTimeout(resolve, RETRY_DELAY_MS * (attempt + 1)),
+        );
       }
     }
   }

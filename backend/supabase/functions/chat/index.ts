@@ -72,7 +72,7 @@ const dependencies: ChatDependencies = {
           role,
           content,
         })),
-        criteria: input.criteria,
+        criteria: input.criteria ?? [],
       },
       {
         baseUrl,

@@ -12,7 +12,7 @@ import {
   type EvalResult,
 } from './runner';
 import { criterionHash } from './hash';
-import { CategoryBundle, LabelFile, parseLabel, loadLabel } from './label';
+import { CategoryBundle, LabelFile, loadLabel } from './label';
 import type { MatchProductInput } from '../../backend/supabase/functions/_shared/matching';
 
 // Mock the backend matching module completely

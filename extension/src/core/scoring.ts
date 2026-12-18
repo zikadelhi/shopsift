@@ -215,15 +215,12 @@ export function buildScoreBreakdown(
   }
 
   let value: number | null = null;
-  if (
-    context.specsAvailable &&
-    !context.matchUnavailable &&
-    totalWeight > 0
-  ) {
+  if (context.specsAvailable && !context.matchUnavailable && totalWeight > 0) {
     if (knownWeight > 0) {
       value = Math.round(1 + 9 * (metWeight / totalWeight));
       if (cappedByMust) value = Math.min(value, 3);
-      if (mustHaveUnverified) value = Math.min(value, MUST_UNVERIFIED_SCORE_CAP);
+      if (mustHaveUnverified)
+        value = Math.min(value, MUST_UNVERIFIED_SCORE_CAP);
     }
   }
 

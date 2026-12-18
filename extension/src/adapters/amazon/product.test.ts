@@ -42,7 +42,11 @@ describe('Amazon product page parsing', () => {
         fixtureCount += 1;
         categories.add(template.dataset.category ?? '');
         const storeValue = template.dataset.store;
-        if (storeValue !== 'amazon.co.uk' && storeValue !== 'amazon.com' && storeValue !== 'amazon.de') {
+        if (
+          storeValue !== 'amazon.co.uk' &&
+          storeValue !== 'amazon.com' &&
+          storeValue !== 'amazon.de'
+        ) {
           throw new Error(`Unknown fixture store: ${storeValue ?? 'missing'}`);
         }
         const store: Store = storeValue;

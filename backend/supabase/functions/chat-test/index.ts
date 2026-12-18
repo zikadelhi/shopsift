@@ -1,5 +1,8 @@
-import { createChatHandler, type ChatDependencies } from '../_shared/chat-handler.ts';
-import { authenticateInstall, requiredEnv, supabaseRest } from '../_shared/wiring.ts';
+import {
+  createChatHandler,
+  type ChatDependencies,
+} from '../_shared/chat-handler.ts';
+import { authenticateInstall } from '../_shared/wiring.ts';
 
 const dependencies: ChatDependencies = {
   async authenticate(request) {
@@ -7,7 +10,7 @@ const dependencies: ChatDependencies = {
     return installId ? { installId } : null;
   },
 
-  async consumeQuota(installId, chatId) {
+  async consumeQuota() {
     return {
       allowed: true,
       used: 0,
@@ -26,7 +29,12 @@ const dependencies: ChatDependencies = {
   },
 
   async saveTranscript(installId, chatId, productType, messages) {
-    console.log('saveTranscript called with:', { installId, chatId, productType, messages });
+    console.log('saveTranscript called with:', {
+      installId,
+      chatId,
+      productType,
+      messages,
+    });
   },
 };
 

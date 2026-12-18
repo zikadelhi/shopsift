@@ -20,7 +20,6 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const REPO_ROOT = join(ROOT, '..');
-const WEBSITE_DIR = join(REPO_ROOT, 'Shopsift.worktrees', 'website');
 
 // ── Load env ────────────────────────────────────────────────────────────────
 

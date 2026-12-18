@@ -8,6 +8,12 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "verbatimModuleSyntax": true
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "npm:zod": ["./backend/node_modules/zod"],
+      "npm:@supabase/supabase-js@2": [
+        "./backend/node_modules/@supabase/supabase-js"
+      ]
+    }
   }
 }

@@ -1,6 +1,10 @@
 import { browser } from 'wxt/browser';
 import { apiCredentialsSchema } from '../src/core/api';
-import { initTelemetry, setConsentState, setInstallId, setConsentFromServer, shutdownTelemetry } from '../src/core/telemetry';
+import {
+  initTelemetry,
+  setInstallId,
+  setConsentFromServer,
+} from '../src/core/telemetry';
 import {
   adDisplayModeChangedMessageSchema,
   adDisplayModeSchema,

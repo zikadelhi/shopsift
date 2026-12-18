@@ -48,9 +48,7 @@ export function renderProductAnnotations(
   const hasUnverifiedReason =
     hasBadge && !options.loading && Boolean(options.unverifiedReason);
   const needsRoot =
-    hasUnverified ||
-    hasUnverifiedReason ||
-    (hasBadge && !imageContainer);
+    hasUnverified || hasUnverifiedReason || (hasBadge && !imageContainer);
 
   if (!needsRoot) {
     root?.remove();

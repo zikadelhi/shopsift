@@ -12,7 +12,12 @@ const criterionSchema = z.object({
   attribute: z.string(),
   type: z.enum(['boolean', 'number', 'enum', 'text']),
   operator: z.enum(['=', '!=', '>=', '<=', 'in', 'contains', 'not_contains']),
-  value: z.union([z.string(), z.number().finite(), z.boolean(), z.array(z.string())]),
+  value: z.union([
+    z.string(),
+    z.number().finite(),
+    z.boolean(),
+    z.array(z.string()),
+  ]),
   unit: z.string().optional(),
   importance: z.enum(['must', 'nice']),
   ticked: z.boolean(),
@@ -35,18 +40,30 @@ Deno.serve(async (req: Request) => {
   try {
     const body = await req.text();
     const parsed = chatRequestSchema.safeParse(JSON.parse(body));
-    
-    return new Response(JSON.stringify({
-      raw: body,
-      success: parsed.success,
-      error: parsed.success ? null : parsed.error.format(),
-      data: parsed.success ? parsed.data : null
-    }, null, 2), {
-      headers: { 'Content-Type': 'application/json' },
-    });
+
+    return new Response(
+      JSON.stringify(
+        {
+          raw: body,
+          success: parsed.success,
+          error: parsed.success ? null : parsed.error.format(),
+          data: parsed.success ? parsed.data : null,
+        },
+        null,
+        2,
+      ),
+      {
+        headers: { 'Content-Type': 'application/json' },
+      },
+    );
   } catch (error) {
-    return new Response(JSON.stringify({ error: error.message }), {
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return new Response(
+      JSON.stringify({
+        error: error instanceof Error ? error.message : String(error),
+      }),
+      {
+        headers: { 'Content-Type': 'application/json' },
+      },
+    );
   }
 });

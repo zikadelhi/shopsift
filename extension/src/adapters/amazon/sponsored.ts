@@ -44,10 +44,7 @@ export function isSponsoredTile(tile: HTMLElement): boolean {
 
   const hasSponsoredLabel = Array.from(
     tile.querySelectorAll<HTMLElement>(SPONSORED_LABEL_SELECTOR),
-  ).some(
-    (label) =>
-      isSponsoredDisclosureLabel(label),
-  );
+  ).some((label) => isSponsoredDisclosureLabel(label));
   if (hasSponsoredLabel) return true;
 
   return findSponsoredBlock(tile) !== null;
@@ -97,9 +94,11 @@ function isSponsoredCarouselSection(
 }
 
 function hasBoundedProductSet(section: HTMLElement): boolean {
-  const productCards = Array.from(section.querySelectorAll<HTMLElement>(
-    '.a-carousel-card, [data-asin], .s-result-item',
-  ));
+  const productCards = Array.from(
+    section.querySelectorAll<HTMLElement>(
+      '.a-carousel-card, [data-asin], .s-result-item',
+    ),
+  );
   const productAsins = new Set<string>();
   let anonymousCards = 0;
   for (const card of productCards) {
@@ -111,17 +110,13 @@ function hasBoundedProductSet(section: HTMLElement): boolean {
       continue;
     }
 
-    if (
-      !card.querySelector('.a-carousel-card, [data-asin], .s-result-item')
-    ) {
+    if (!card.querySelector('.a-carousel-card, [data-asin], .s-result-item')) {
       anonymousCards += 1;
     }
   }
   const productCount = productAsins.size + anonymousCards;
 
-  return (
-    productCount > 0 && productCount <= MAX_SPONSORED_WIDGET_CARDS
-  );
+  return productCount > 0 && productCount <= MAX_SPONSORED_WIDGET_CARDS;
 }
 
 function hasSponsoredHeading(
@@ -205,8 +200,8 @@ export function applySponsoredTreatment(
       tile.matches(SPONSORED_WIDGET_SELECTOR) ||
       isSponsoredRecommendationSection(tile) ||
       isSponsoredCarouselSection(tile)
-      ? null
-      : findSponsoredBlock(tile);
+        ? null
+        : findSponsoredBlock(tile);
     const target = block ?? tile;
     if (processedBlocks.has(target)) continue;
     processedBlocks.add(target);

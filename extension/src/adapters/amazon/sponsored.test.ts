@@ -136,7 +136,9 @@ describe('sponsored listing treatment', () => {
     const root = document.querySelector<HTMLElement>('#search');
     const section = document.querySelector<HTMLElement>('.inspired-searches');
     const filters = document.querySelector<HTMLElement>('aside');
-    const organic = document.querySelector<HTMLElement>('[data-asin="ORG00001"]');
+    const organic = document.querySelector<HTMLElement>(
+      '[data-asin="ORG00001"]',
+    );
     if (!root || !section || !filters || !organic) {
       throw new Error('Inspired-search fixture is incomplete.');
     }

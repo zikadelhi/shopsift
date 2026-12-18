@@ -1,9 +1,5 @@
 import { z } from 'npm:zod';
-import type {
-  Criterion,
-  CriterionMatch,
-  ProductMatch,
-} from './types.ts';
+import type { Criterion, CriterionMatch, ProductMatch } from './types.ts';
 import {
   complete,
   extractFirstJsonObject,

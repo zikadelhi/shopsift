@@ -1,4 +1,3 @@
-import { z } from 'npm:zod';
 import { corsHeaders, supabaseRest } from '../_shared/wiring.ts';
 
 function jsonResponse(body: unknown, status: number): Response {
@@ -146,7 +145,11 @@ async function checkExtractErrors(): Promise<void> {
       store: null,
       alert_type: 'extract_errors',
       message: `Parse failure rate exceeds 5% in the last hour (${rate.toFixed(1)}%)`,
-      details: { totalEvents: total, failures, rate: parseFloat(rate.toFixed(2)) },
+      details: {
+        totalEvents: total,
+        failures,
+        rate: parseFloat(rate.toFixed(2)),
+      },
     });
   }
 }
@@ -155,7 +158,9 @@ async function checkDomAnomaly(): Promise<void> {
   // Check for spec row count anomalies by comparing last 24h avg to 7-day avg
   const rows = await supabaseRest(
     '/rest/v1/mv_parse_health_daily?select=day,store,p99_ms&day=gte.' +
-      new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] +
+      new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .split('T')[0] +
       '&order=day.desc',
     { method: 'GET' },
   );
@@ -183,7 +188,12 @@ async function checkDomAnomaly(): Promise<void> {
         store,
         alert_type: 'dom_anomaly',
         message: `Parse duration dropped >50% for ${store} vs 7-day average — possible DOM change`,
-        details: { store, lastP99: last, avgP99: avg, dropPct: parseFloat((drop * 100).toFixed(1)) },
+        details: {
+          store,
+          lastP99: last,
+          avgP99: avg,
+          dropPct: parseFloat((drop * 100).toFixed(1)),
+        },
       });
     }
   }

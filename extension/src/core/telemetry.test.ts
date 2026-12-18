@@ -1,7 +1,6 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import {
   queueEvent,
-  flushTelemetry,
   setConsentState,
   isConsentGranted,
   getExtensionVersion,
@@ -51,7 +50,9 @@ describe('getExtensionVersion', () => {
 
 describe('queueEvent', () => {
   it('does not throw on invalid events', () => {
-    expect(() => queueEvent({ event: 'parse_health' as const, at: '', props: {} })).not.toThrow();
+    expect(() =>
+      queueEvent({ event: 'parse_health' as const, at: '', props: {} }),
+    ).not.toThrow();
   });
 
   it('accepts valid events', () => {

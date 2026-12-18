@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMatchHandler } from '../../../backend/supabase/functions/_shared/match-handler';
-import { matchProducts as generateMatches, matchingSystemPrompt } from '../../../backend/supabase/functions/_shared/matching';
+import {
+  matchProducts as generateMatches,
+  matchingSystemPrompt,
+} from '../../../backend/supabase/functions/_shared/matching';
 import { criterionHash } from './hash';
 import type { Criterion } from './types';
 

@@ -130,7 +130,13 @@ export function createChatHandler(
       if (error instanceof Error) {
         console.error('Error details:', error.message, error.stack);
       }
-      return jsonResponse({ error: 'Chat unavailable', details: error instanceof Error ? error.message : String(error) }, 503);
+      return jsonResponse(
+        {
+          error: 'Chat unavailable',
+          details: error instanceof Error ? error.message : String(error),
+        },
+        503,
+      );
     }
   };
 }
